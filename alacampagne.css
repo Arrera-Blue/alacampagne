@@ -65,6 +65,13 @@ code {
 	font-size: 3em;
 }
 
+#erreur1, #erreur2, #erreur3, #erreur4 {
+    width: 100px;
+    height: 100px;
+	position: relative;
+	margin-left: 40%;
+}
+
 #informations {
 	display: block;
 	overflow: scroll;
