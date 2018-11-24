@@ -1,0 +1,76 @@
+body {
+	font-family: "Arial", "Helvetica", sans-serif;
+	font-size: 0.8em;
+	background-color: #e0cba1;
+}
+
+#ligne1, #ligne2 {
+	display: flex;
+	justify-content: space-between;
+}
+#espacement {
+	display: column;
+	display: block;
+	height: 80px;
+}
+
+img#poubelle {
+	margin-left: 46%;
+}
+
+code {
+	font-size: 1.3em;
+}
+
+#pre1, #pre2, #pre3, #pre4 {
+	border: solid 1px blue;
+	background: green;
+	font-size: .9em;
+	font-family: "MS Sans Serif", sans;
+	height: 170px;
+	width: 49%;
+	position: relative;
+}
+
+#enclos1, #enclos2, #enclos3, #enclos4 {
+	display: flex;
+	flex-wrap: wrap;
+	height: 100%;
+    width: 100%;
+	position: relative;
+}
+
+#enclos1 img.animal1, #enclos2 img.animal1, #enclos3 img.animal1, #enclos4 img.animal1 {
+   height: 50px;
+   width: 36px;
+}
+#enclos1 img.animal2, #enclos2 img.animal2, #enclos3 img.animal2, #enclos4 img.animal2 {
+   height: 50px;
+   width: 40px;
+}
+#enclos1 img.animal3, #enclos2 img.animal3, #enclos3 img.animal3, #enclos4 img.animal3 {
+   height: 49px;
+   width: 74px;
+}
+#enclos1 img.animal4, #enclos2 img.animal4, #enclos3 img.animal4, #enclos4 img.animal4 {
+   height: 46px;
+   width: 33px;
+}
+
+#modele1, #modele2, #modele3, #modele4 {
+    float: left;
+    width: 100px;
+    height: 35px;
+    /*border: 1px solid black;*/
+	font-size: 3em;
+}
+
+#informations {
+	display: block;
+	overflow: scroll;
+	background-color: white;
+	width: 41em;
+	height: 15em;
+	border: solid 1px black;
+	margin-bottom: 2em;
+}
