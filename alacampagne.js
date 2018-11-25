@@ -34,7 +34,7 @@ function alea(min,max) {
 function estPresent(nombre, tableau) {
    var present = false;
    for (var i = 0; i < tableau.length; i++) {
-       if ( tableau[i] === nombre ) {
+       if (tableau[i] === nombre) {
            present = true;
            break;
        }
@@ -45,7 +45,7 @@ function estPresent(nombre, tableau) {
 function aleaDifferent(min,max,quantite) {
     var tableau = new Array();
     var nombre;
-    for ( var i = 0; i < quantite; i++) {
+    for (var i = 0; i < quantite; i++) {
         do {
            nombre = alea(min, max);
            } while (estPresent(nombre, tableau));
@@ -111,7 +111,7 @@ function tirageAnimaux() {
 }
 
 function nouvelExercice() {
-    if ( difficulte === "" ) {
+    if (difficulte === "") {
         alert("Vous devez d'abord choisir sur quels nombres doit porter l'exercice.");
         }
         else {
@@ -132,16 +132,16 @@ function verification() {
       SolutionParEnclos[i] = new Array(0,0,0,0);
       PropositionParEnclos[i] = new Array(0,0,0,0);
     }
-    for ( var i = 0; i < 4; i++ ) {
+    for (var i = 0; i < 4; i++) {
         for (var j = 0; j < 4; j++) {
              SolutionParEnclos[j][i] = solution[i][j];
              PropositionParEnclos[j][i] = proposition[i][j];
         }
     }
-    for ( var i = 0; i < 4; i++ ) {
+    for (var i = 0; i < 4; i++) {
         NoErreur = i + 1;
         IdErreur = "erreur" + NoErreur;
-        if ( PropositionParEnclos[i].join() === SolutionParEnclos[i].join() ) {
+        if (PropositionParEnclos[i].join() === SolutionParEnclos[i].join()) {
             document.getElementById(IdErreur).innerHTML = "";
             }
             else {
@@ -149,7 +149,7 @@ function verification() {
                 erreur = true;
             }
     }
-    if ( ! erreur ) {
+    if (! erreur) {
         alert("Bravo !")
         document.getElementById("verifier").disabled = true;
         reinitialise();
@@ -158,7 +158,7 @@ function verification() {
 
 function effaceAnimaux() {
     var tab = document.getElementsByClassName("enclos");
-    for ( var i = 0; i < tab.length; i++ ) {
+    for (var i = 0; i < tab.length; i++) {
         while (tab[i].firstChild) {
             tab[i].removeChild(tab[i].firstChild);
         }
@@ -168,8 +168,8 @@ function effaceAnimaux() {
 function reinitialise() {
     var IdErreur;
     var NoErreur;
-    for ( var i = 0; i < 4; i++ ) {
-        for ( var j = 0; j < 4; j++) {
+    for (var i = 0; i < 4; i++) {
+        for (var j = 0; j < 4; j++) {
            solution[i][j] = 0;
            proposition[i][j] = 0;
         }
@@ -284,7 +284,7 @@ function detruit(ev) {
     var NoAnimal = getIndiceAnimal(NomAnimal);
     var IdDepart = getIdAccueil(ev.dataTransfer.getData("text"));
     var NoEnclos = getIndiceEnclos(IdDepart);
-    if ( IdDepart != "reserve" ) {
+    if (IdDepart != "reserve") {
         Animal.parentNode.removeChild(Animal);
         proposition[NoAnimal][NoEnclos] -= 1;
     }
@@ -297,24 +297,18 @@ function drop(ev) {
     var IdAnimal = getIdAnimal(ev.dataTransfer.getData("text"));
     var IdDepart = getIdAccueil(ev.dataTransfer.getData("text"));
     var NoEnclos = getIndiceEnclos(ev.target.id);
-    if (( IdDepart === "reserve" ) && ( ev.target.id.substring(0,6) === "enclos")) {
+    if ((IdDepart === "reserve") && (ev.target.id.substring(0,6) === "enclos")) {
        var nodeCopy = document.getElementById(IdAnimal).cloneNode(true);
        nodeCopy.id = Animal + "_" + CtAnimaux[NoAnimal];
        ev.target.appendChild(nodeCopy);
        CtAnimaux[NoAnimal] += 1;
        proposition[NoAnimal][NoEnclos] += 1;
-       showMessage("Dépôt de alt:" + nodeCopy.alt + " id:" + nodeCopy.id + " dans " + ev.target.id + " depuis " + IdDepart);
        }
-       else if (( IdDepart.substring(0,6) === "enclos")  && ( ev.target.id.substring(0,6) === "enclos")) {
+       else if ((IdDepart.substring(0,6) === "enclos")  && (ev.target.id.substring(0,6) === "enclos")) {
             ev.target.appendChild(document.getElementById(IdAnimal));
             proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;
             proposition[NoAnimal][NoEnclos] += 1;
-            showMessage("Dépôt de alt:" + Animal + " id:" + IdAnimal + " dans " + ev.target.id + " depuis " + IdDepart);
             }
-}
-
-function showMessage(message) {
-    informationsObjet.innerHTML = message + "<br />" + informationsObjet.innerHTML;
 }
 
 function afficheExercice() {
