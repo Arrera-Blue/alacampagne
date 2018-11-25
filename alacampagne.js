@@ -108,7 +108,6 @@ function tirageAnimaux() {
     for (var i=0; i<4; i++) {
       AnimalparEnclos[EnclosAleatoire[i]-1] = i;
     }
-    afficheSolution();
 }
 
 function nouvelExercice() {
@@ -152,13 +151,13 @@ function verification() {
     }
     if ( ! erreur ) {
         alert("Bravo !")
+        document.getElementById("verifier").disabled = true;
         reinitialise();
     }
 }
 
 function effaceAnimaux() {
     var tab = document.getElementsByClassName("enclos");
-    var nbChild;
     for ( var i = 0; i < tab.length; i++ ) {
         while (tab[i].firstChild) {
             tab[i].removeChild(tab[i].firstChild);
@@ -289,7 +288,6 @@ function detruit(ev) {
         Animal.parentNode.removeChild(Animal);
         proposition[NoAnimal][NoEnclos] -= 1;
     }
-    afficheProposition();
 }
 
 function drop(ev) {
@@ -313,7 +311,6 @@ function drop(ev) {
             proposition[NoAnimal][NoEnclos] += 1;
             showMessage("Dépôt de alt:" + Animal + " id:" + IdAnimal + " dans " + ev.target.id + " depuis " + IdDepart);
             }
-    afficheProposition();
 }
 
 function showMessage(message) {
@@ -326,25 +323,4 @@ function afficheExercice() {
     Modele2.innerHTML = '<img src="' + imgAnimalparEnclos[1] + '"> ' + solution[AnimalparEnclos[1]][1];
     Modele3.innerHTML = '<img src="' + imgAnimalparEnclos[2] + '"> ' + solution[AnimalparEnclos[2]][2];
     Modele4.innerHTML = '<img src="' + imgAnimalparEnclos[3] + '"> ' + solution[AnimalparEnclos[3]][3];
-}
-
-function afficheProposition() {
-    showMessage("Nombre de lapins : " + proposition[0]);
-    showMessage("Nombre de moutons : " + proposition[1]);
-    showMessage("Nombre de vaches : " + proposition[2]);
-    showMessage("Nombre de poules : " + proposition[3]);
-}
-
-function afficheSolution() {
-    showMessage("Nombre de lapins : " + solution[0]);
-    showMessage("Nombre de moutons : " + solution[1]);
-    showMessage("Nombre de vaches : " + solution[2]);
-    showMessage("Nombre de poules : " + solution[3]);
-}
-
-function afficheEnclos(solution, proposition) {
-        showMessage("Enclos 1 - Solution :" + solution[0] + " Proposition : " + proposition[0]);
-        showMessage("Enclos 2 - Solution :" + solution[1] + " Proposition : " + proposition[1]);
-        showMessage("Enclos 3 - Solution :" + solution[2] + " Proposition : " + proposition[2]);
-        showMessage("Enclos 4 - Solution :" + solution[3] + " Proposition : " + proposition[3]);
 }

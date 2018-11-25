@@ -18,10 +18,6 @@ img#poubelle {
 	margin-left: 46%;
 }
 
-code {
-	font-size: 1.3em;
-}
-
 #pre1, #pre2, #pre3, #pre4 {
 	border: solid 1px blue;
 	background: green;
@@ -67,14 +63,4 @@ code {
 
 #erreur1, #erreur2, #erreur3, #erreur4 {
 	position: relative;
-}
-
-#informations {
-	display: block;
-	overflow: scroll;
-	background-color: white;
-	width: 41em;
-	height: 15em;
-	border: solid 1px black;
-	margin-bottom: 2em;
 }
