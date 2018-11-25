@@ -18,7 +18,7 @@ var btNewExo = document.getElementById("newExo");
 var btVerif = document.getElementById("verifier");
 btNiveau1.addEventListener("click", defNiveau1);
 btNiveau2.addEventListener("click", defNiveau2);
-btNewExo.addEventListener("click", newExo);
+btNewExo.addEventListener("click", nouvelExercice);
 btVerif.addEventListener("click", verification);
 
 var Modele1 = document.getElementById("modele1");
@@ -33,7 +33,7 @@ function alea(min,max) {
 
 function estPresent(nombre, tableau) {
    var present = false;
-   for (var i=0; i<tableau.length; i++) {
+   for (var i = 0; i < tableau.length; i++) {
        if ( tableau[i] === nombre ) {
            present = true;
            break;
@@ -42,10 +42,10 @@ function estPresent(nombre, tableau) {
     return present;
 }
 
-function aleaDiff(min,max,nb) {
+function aleaDifferent(min,max,quantite) {
     var tableau = new Array();
     var nombre;
-    for (var i=0; i<nb; i++) {
+    for ( var i = 0; i < quantite; i++) {
         do {
            nombre = alea(min, max);
            } while (estPresent(nombre, tableau));
@@ -95,10 +95,10 @@ function tirageAnimaux() {
 
     switch(difficulte) {
        case "Niveau1":
-          valeurs = aleaDiff(1,10,4);
+          valeurs = aleaDifferent(1,10,4);
           break;
        case "Niveau2":
-          valeurs = aleaDiff(1,10,4);
+          valeurs = aleaDifferent(1,10,4);
           break;
     }
     solution[0][EnclosAleatoire[0]-1] = valeurs[0];
@@ -111,7 +111,7 @@ function tirageAnimaux() {
     afficheSolution();
 }
 
-function newExo() {
+function nouvelExercice() {
     if ( difficulte === "" ) {
         alert("Vous devez d'abord choisir sur quels nombres doit porter l'exercice.");
         }
@@ -120,12 +120,13 @@ function newExo() {
            document.getElementById("newExo").disabled = true;
            afficheExercice();
         }
+    document.getElementById("verifier").disabled = false;
 }
 
 function verification() {
-    var erreur = false;
     var IdErreur;
     var NoErreur;
+    var erreur = false;
     var SolutionParEnclos = new Array();
     var PropositionParEnclos = new Array();
     for (var i = 0; i < 4; i++) {
@@ -139,31 +140,43 @@ function verification() {
         }
     }
     for ( var i = 0; i < 4; i++ ) {
-		NoErreur = i + 1;
-		IdErreur = "erreur" + NoErreur;
-        if ( PropositionParEnclos !== SolutionParEnclos ) {
-            erreur = true;
-            document.getElementById(IdErreur) = '<img src="croix.png">';
+        NoErreur = i + 1;
+        IdErreur = "erreur" + NoErreur;
+        if ( PropositionParEnclos[i].join() === SolutionParEnclos[i].join() ) {
+            document.getElementById(IdErreur).innerHTML = "";
             }
             else {
-               document.getElementById(IdErreur) = "";
+                document.getElementById(IdErreur).innerHTML = '<img src="croix.png" width="96px" height="96px">';
+                erreur = true;
             }
     }
     if ( ! erreur ) {
         alert("Bravo !")
-        reinitialise;
+        reinitialise();
+    }
+}
+
+function effaceAnimaux() {
+    var tab = document.getElementsByClassName("enclos");
+    var nbChild;
+    for ( var i = 0; i < tab.length; i++ ) {
+        while (tab[i].firstChild) {
+            tab[i].removeChild(tab[i].firstChild);
+        }
     }
 }
 
 function reinitialise() {
     var IdErreur;
     var NoErreur;
-    for (var i=0; i<4; i++) {
-      solution[i] = new Array(0,0,0,0);
-      proposition[i] = new Array(0,0,0,0);
-      NoErreur = i + 1;
-      IdErreur = "erreur" + NoErreur;
-      document.getElementById(IdErreur) = "";
+    for ( var i = 0; i < 4; i++ ) {
+        for ( var j = 0; j < 4; j++) {
+           solution[i][j] = 0;
+           proposition[i][j] = 0;
+        }
+        NoErreur = i + 1;
+        IdErreur = "erreur" + NoErreur;
+        document.getElementById(IdErreur).innerHTML = "";
     }
     activeBtNiveau();
     document.getElementById("newExo").disabled = false;
@@ -171,6 +184,7 @@ function reinitialise() {
     Modele2.innerHTML = "";
     Modele3.innerHTML = "";
     Modele4.innerHTML = "";
+    effaceAnimaux();
 }
 
 function getNomAnimal(objet) {
@@ -326,4 +340,11 @@ function afficheSolution() {
     showMessage("Nombre de moutons : " + solution[1]);
     showMessage("Nombre de vaches : " + solution[2]);
     showMessage("Nombre de poules : " + solution[3]);
+}
+
+function afficheEnclos(solution, proposition) {
+        showMessage("Enclos 1 - Solution :" + solution[0] + " Proposition : " + proposition[0]);
+        showMessage("Enclos 2 - Solution :" + solution[1] + " Proposition : " + proposition[1]);
+        showMessage("Enclos 3 - Solution :" + solution[2] + " Proposition : " + proposition[2]);
+        showMessage("Enclos 4 - Solution :" + solution[3] + " Proposition : " + proposition[3]);
 }

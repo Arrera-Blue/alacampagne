@@ -18,19 +18,23 @@ On les supprime en les faisant glisser dans le trou du milieu.</p>
   <button id="Niveau1" type="button" value="Niveau1" autocomplete="off")>Nombres de 1 à 10</button>
   <button id="Niveau2" type="button" value="Niveau2" autocomplete="off")>Nombres de 10 à 20</button>
   <button id="newExo" type="button">Nouvel exercice</button>
-  <button id="verifier" type="button">Vérifier</button>
+  <button id="verifier" type="button" disabled>Vérifier</button>
+  <!-- bouton provisoire pour test fonctionnalité -->
+    <button id="init" type="button" onclick="reinitialise()">Réinitialiser</button>
   
   <div id="ligne1">
      <div id="pre1">
-	     <div id="enclos1" alt="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
-		     <div id="modele1"></div>
+     		     <div id="modele1"></div>
 			 <div id="erreur1"></div>
+	     <div id="enclos1" alt="enclos" class="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
+
 		 </div>
 	 </div>
      <div id="pre2">
-	     <div id="enclos2" alt="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
-	         <div id="modele2"></div>
+     	         <div id="modele2"></div>
 			 <div id="erreur2"></div>
+	     <div id="enclos2" alt="enclos" class="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
+
 			 </div>
 	 </div>
    </div>
@@ -41,15 +45,17 @@ On les supprime en les faisant glisser dans le trou du milieu.</p>
    
   <div id="ligne2">
       <div id="pre3">
-	      <div id="enclos3" alt="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
-		     <div id="modele3"></div>
+      		     <div id="modele3"></div>
 			 <div id="erreur3"></div>
+	      <div id="enclos3" alt="enclos" class="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
+
 			 </div>
 	  </div>
       <div id="pre4">
-	      <div id="enclos4" alt="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
-		     <div id="modele4"></div>		  
+      		     <div id="modele4"></div>		  
 			 <div id="erreur4"></div>
+	      <div id="enclos4" alt="enclos" class="enclos" ondrop="drop(event)" ondragover="allowDrop(event)">
+
 			 </div>
 	  </div>
   </div>	 
