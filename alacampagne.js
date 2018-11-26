@@ -32,14 +32,12 @@ function alea(min,max) {
 }
 
 function estPresent(nombre, tableau) {
-  var present = false;
   for (var i = 0; i < tableau.length; i++) {
-    if (tableau[i] === nombre) {
-      present = true;
-      break;
+    if ( tableau[i] === nombre ) {
+      return true;
     }
   }
-  return present;
+  return false;
 }
 
 function aleaDifferent(min,max,quantite) {
