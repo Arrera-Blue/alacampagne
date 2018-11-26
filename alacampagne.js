@@ -174,7 +174,6 @@ function reinitialise() {
     document.getElementById(IdErreur).innerHTML = "";
   }
   activeBtNiveau();
-  document.getElementById("newExo").disabled = false;
   Modele1.innerHTML = "";
   Modele2.innerHTML = "";
   Modele3.innerHTML = "";
