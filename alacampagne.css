@@ -1,25 +1,19 @@
+html {
+  height: 100%;
+}
 body {
   font-family: "Arial", "Helvetica", sans-serif;
   font-size: 0.8em;
   background-color: #e0cba1;
+  height: 98%;
+}
+
+p {
+  margin: 5px 10px 5px 10px;
 }
 
 #commandes {
   text-align: center;
-}
-#espacement {
-  display: column;
-  display: block;
-  height: 80px;
-  text-align: center;
-}
-#reserve {
-  margin-top: 10px;
-  margin-bottom: 10px;
-  margin-left: 40%;
-  width: 195px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 img#poubelle {
@@ -32,14 +26,30 @@ img#poubelle {
 .ligne {
   display: flex;
   justify-content: space-between;
+  height: 35%;
 }
 
 .pre {
   font-size: .9em;
   font-family: "MS Sans Serif", sans;
-  height: 170px;
+/*  height: 170px;*/
+  height: 100%;
   width: 49%;
   position: relative;
+}
+
+.modele {
+  float: left;
+  width: 100px;
+  height: 35px;
+  font-size: 3em;
+}
+
+.erreur {
+  position: relative;
+  color: red;
+  font-weight: bold;
+  font-size: 3em;
 }
 
 .enclos {
@@ -47,7 +57,7 @@ img#poubelle {
   background: green;
   display: flex;
   flex-wrap: wrap;
-  height: 80%;
+  height: 85%;
   width: 100%;
   position: relative;
 }
@@ -69,17 +79,18 @@ img#poubelle {
   width: 33px;
 }
 
-.modele {
-  float: left;
-  width: 100px;
-  height: 20%;
-  /*border: 1px solid black;*/
-  font-size: 3em;
+#reserve {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  margin-left: 40%;
+  width: 195px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.erreur {
-  position: relative;
-  color: red;
-  font-weight: bold;
-  font-size: 3em;
+#espacement {
+  display: column;
+  display: block;
+  height: 80px;
+  text-align: center;
 }

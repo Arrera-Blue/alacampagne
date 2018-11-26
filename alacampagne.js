@@ -238,7 +238,6 @@ function drag(ev) {
   var infosObjet;
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
   ev.dataTransfer.setData("text", infosObjet);
-  showMessage("Déplacement de alt:" + ev.target.alt + " id:" + ev.target.id + " commencé");
 }
 
 function detruit(ev) {
