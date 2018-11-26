@@ -79,11 +79,13 @@ function desactiveBtNiveau() {
 function defNiveau1() {
   difficulte = btNiveau1.value;
   desactiveBtNiveau();
+  document.getElementById("newExo").disabled = false;
 }
 
 function defNiveau2() {
   difficulte = btNiveau2.value;
   desactiveBtNiveau();
+  document.getElementById("newExo").disabled = false;
 }
 
 function tirageAnimaux() {
@@ -109,14 +111,9 @@ function tirageAnimaux() {
 }
 
 function nouvelExercice() {
-  if (difficulte === "") {
-    alert("Vous devez d'abord choisir sur quels nombres doit porter l'exercice.");
-    }
-    else {
-      tirageAnimaux();
-      document.getElementById("newExo").disabled = true;
-      afficheExercice();
-    }
+  tirageAnimaux();
+  document.getElementById("newExo").disabled = true;
+  afficheExercice();
   document.getElementById("verifier").disabled = false;
 }
 
@@ -143,7 +140,8 @@ function verification() {
       document.getElementById(IdErreur).innerHTML = "";
       }
       else {
-        document.getElementById(IdErreur).innerHTML = '<img src="croix.png" width="96px" height="96px">';
+/*        document.getElementById(IdErreur).innerHTML = '<img src="croix.png" width="96px" height="96px">';*/
+          document.getElementById(IdErreur).innerHTML = "X";
         erreur = true;
       }
   }
