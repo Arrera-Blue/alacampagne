@@ -248,16 +248,24 @@ function drag(ev) {
   function afficheImgZoom(animal) {
     switch(animal) {
       case 'animal1':
-        ev.dataTransfer.setDragImage(zoomAnimal1, 0, 0);
+        var offsetX = zoomAnimal1.width / 2;
+        var offsetY = zoomAnimal1.height /2;
+        ev.dataTransfer.setDragImage(zoomAnimal1, offsetX, offsetY);
         break;
       case 'animal2':
-        ev.dataTransfer.setDragImage(zoomAnimal2, 0, 0);
+        var offsetX = zoomAnimal2.width / 2;
+        var offsetY = zoomAnimal2.height /2;
+        ev.dataTransfer.setDragImage(zoomAnimal2, offsetX, offsetY);
         break;
       case 'animal3':
-        ev.dataTransfer.setDragImage(zoomAnimal3, 0, 0);
+        var offsetX = zoomAnimal3.width / 2;
+        var offsetY = zoomAnimal3.height /2;      
+        ev.dataTransfer.setDragImage(zoomAnimal3, offsetX, offsetY);
         break;
       case 'animal4':
-        ev.dataTransfer.setDragImage(zoomAnimal4, 0, 0);
+        var offsetX = zoomAnimal4.width / 2;
+        var offsetY = zoomAnimal4.height /2;
+        ev.dataTransfer.setDragImage(zoomAnimal4, offsetX, offsetY);
         break;
     }
   }
