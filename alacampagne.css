@@ -63,27 +63,27 @@ img#poubelle {
 }
 
 .enclos img.animal1 {
-  height: 50px;
-  width: 36px;
+  height: 51px;
+  width: 54px;
 }
 .enclos img.animal2 {
-  height: 50px;
-  width: 40px;
+  height: 54px;
+  width: 44px;
 }
 .enclos img.animal3 {
-  height: 49px;
-  width: 74px;
+  height: 54px;
+  width: 61px;
 }
 .enclos img.animal4 {
-  height: 46px;
-  width: 33px;
+  height: 52px;
+  width: 31px;
 }
 
 #reserve {
   margin-top: 5px;
   margin-bottom: 5px;
   margin-left: 40%;
-  width: 195px;
+  width: 205px;
   margin-left: auto;
   margin-right: auto;
 }

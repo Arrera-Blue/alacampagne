@@ -11,6 +11,14 @@ for (var i=0; i<4; i++) {
 var difficulte = "";
 var informationsObjet = document.getElementById("informations");
 var Poubelle = document.getElementById("poubelle");
+var zoomAnimal1 = document.createElement("img");
+zoomAnimal1.src = "img/lapin-zoom.png";
+var zoomAnimal2 = document.createElement("img");
+zoomAnimal2.src = "img/mouton-zoom.png";
+var zoomAnimal3 = document.createElement("img");
+zoomAnimal3.src = "img/vache-zoom.png";
+var zoomAnimal4 = document.createElement("img");
+zoomAnimal4.src = "img/poule-zoom.png";
 
 var btNiveau1 = document.getElementById("Niveau1");
 var btNiveau2 = document.getElementById("Niveau2");
@@ -140,8 +148,7 @@ function verification() {
       document.getElementById(IdErreur).innerHTML = "";
       }
       else {
-/*        document.getElementById(IdErreur).innerHTML = '<img src="croix.png" width="96px" height="96px">';*/
-          document.getElementById(IdErreur).innerHTML = "X";
+        document.getElementById(IdErreur).innerHTML = "X";
         erreur = true;
       }
   }
@@ -214,20 +221,22 @@ function getImgAnimalparEnclos() {
   for (var i=0; i<4; i++) {
     switch(AnimalparEnclos[i]) {
       case 0:
-        imgAnimalparEnclos[i] = "lapin-mini.png";
+        imgAnimalparEnclos[i] = "img/lapin-mini.png";
         break;
       case 1:
-        imgAnimalparEnclos[i] = "mouton-mini.png";
+        imgAnimalparEnclos[i] = "img/mouton-mini.png";
         break;
       case 2:
-        imgAnimalparEnclos[i] = "vache-mini.png";
+        imgAnimalparEnclos[i] = "img/vache-mini.png";
         break;
       case 3:
-        imgAnimalparEnclos[i] = "poule-mini.png";
+        imgAnimalparEnclos[i] = "img/poule-mini.png";
         break;
    }
   }
 }
+
+
 
 function allowDrop(ev) {
   ev.preventDefault();
@@ -235,7 +244,26 @@ function allowDrop(ev) {
 
 function drag(ev) {
   var infosObjet;
+  
+  function afficheImgZoom(animal) {
+    switch(animal) {
+      case 'animal1':
+        ev.dataTransfer.setDragImage(zoomAnimal1, 0, 0);
+        break;
+      case 'animal2':
+        ev.dataTransfer.setDragImage(zoomAnimal2, 0, 0);
+        break;
+      case 'animal3':
+        ev.dataTransfer.setDragImage(zoomAnimal3, 0, 0);
+        break;
+      case 'animal4':
+        ev.dataTransfer.setDragImage(zoomAnimal4, 0, 0);
+        break;
+    }
+  }
+
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
+  afficheImgZoom(ev.target.id);
   ev.dataTransfer.setData("text", infosObjet);
 }
 
