@@ -263,7 +263,7 @@ function drag(ev) {
   }
 
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
-  afficheImgZoom(ev.target.id);
+  afficheImgZoom(ev.target.alt);
   ev.dataTransfer.setData("text", infosObjet);
 }
 
