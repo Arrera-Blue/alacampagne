@@ -236,8 +236,6 @@ function getImgAnimalparEnclos() {
   }
 }
 
-
-
 function allowDrop(ev) {
   ev.preventDefault();
 }
