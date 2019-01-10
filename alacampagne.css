@@ -1,48 +1,169 @@
 html {
   height: 100%;
 }
+
 body {
-  font-family: "Arial", "Helvetica", sans-serif;
-  font-size: 0.8em;
-  background-color: #e0cba1;
+  width: 100%;
   height: 98%;
+  background-color: #439c43ff;
+  margin:0;
+  padding:0;
 }
 
 p {
   margin: 5px 10px 5px 10px;
 }
 
+#consignes {
+  height: 5%;
+}
 #commandes {
   text-align: center;
+  height: 5%;
 }
 
-img#poubelle {
-/*  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  width: 90px;*/
+#zone-exercice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 90%;
+  font-family: "Arial", "Helvetica", sans-serif;
+  background-image: url("img/fond.svg");
+  background: url(https://www.de-bric-et-de-broc.fr/test/applis/alacampagne/img/fond.svg) center center;
+  margin: 0;
+  padding: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.action {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+#reserve {
+  display: flex;
+  flex-direction: column;
+  width: 5%;
+  height: 100%;
+  position: absolute;
 }
 
 .ligne {
-  display: flex;
-  justify-content: space-between;
   height: 35%;
+  position: relative;
+  width: 100vh;
+  left: 50%;
+  margin-left: -50vh;
+}
+
+#ligne1 {
+  top: 15%;
+  background: red;
+  opacity: .5;
+}
+
+#ligne2 {
+  top: 10%;
 }
 
 .pre {
-  font-size: .9em;
-  font-family: "MS Sans Serif", sans;
-/*  height: 170px;*/
   height: 100%;
-  width: 49%;
-  position: relative;
+  width: 40%;
+  position: absolute;
+}
+
+#pre1 {
+  left: 5%;
+  background: blue;
+}
+
+#pre2 {
+  left: 55%;
+  background: blue;
+}
+
+#pre3 {
+  left: 5%;
+}
+
+#pre4 {
+  left: 8%;
+}
+
+@media screen and (orientation:portrait) {
+    .ligne {
+      height: 17%;
+      width: 100%;
+      margin: 0;
+      left: 0;
+    }
+    
+    #ligne1 {
+      top: 30%;
+    }
+
+    #ligne2 {
+      top: 32%;
+    }
+    
+    .pre {
+        width: 38%;
+    }
+    
+    #pre1 {
+      left: 11%;
+    }
+
+    #pre2 {
+      left: 53%;
+    }
+
+    #pre3 {
+      left: 5%;
+    }
+
+    #pre4 {
+      left: 8%;
+    }
 }
 
 .modele {
+  font-family: "MS Sans Serif", sans;
   float: left;
-  width: 100px;
-  height: 35px;
-  font-size: 3em;
+  background-size: 100% 100%;
+  width: 25%;
+  height: 18%;
+  font-size: 2vw;
+}
+
+.modele img {
+  float: left;
+  margin-left: 5%;
+  width: 50%;
+  height: 75%;
+}
+
+.modele img.lapin-mini {
+  max-width: 35px;
+  max-height: 33px;
+}
+
+.modele img.mouton-mini {
+  max-width: 27px;
+  max-height: 33px;
+}
+
+.modele img.vache-mini {
+  max-width: 33px;
+  max-height: 37px;
+}
+
+.modele img.poule-mini {
+  max-width: 19px;
+  max-height: 32px;
 }
 
 .erreur {
@@ -53,43 +174,59 @@ img#poubelle {
 }
 
 .enclos {
-  border: solid 1px blue;
-  background: green;
   display: flex;
   flex-wrap: wrap;
   height: 85%;
-  width: 100%;
+  width: 85%;
   position: relative;
 }
 
-.enclos img.animal1 {
-  height: 51px;
-  width: 54px;
-}
-.enclos img.animal2 {
-  height: 54px;
-  width: 44px;
-}
-.enclos img.animal3 {
-  height: 54px;
-  width: 61px;
-}
-.enclos img.animal4 {
-  height: 52px;
-  width: 31px;
+#enclos1, #enclos2, #enclos3, #enclos4 {
+  left: 8%;
 }
 
 #reserve {
-  margin-top: 5px;
-  margin-bottom: 5px;
-  width: 205px;
+    position: absolute;
+}
+
+#reserve img.animal {
+  width: 100%;
+}
+
+.enclos img.animal {
+  width: 10%;
+  height: 25%;
+}
+
+.enclos img.animal1 {
+  max-height: 51px;
+  max-width: 54px;
+}
+.enclos img.animal2 {
+  max-height: 54px;
+  max-width: 44px;
+}
+.enclos img.animal3 {
+  max-height: 54px;
+  max-width: 61px;
+}
+.enclos img.animal4 {
+  max-height: 52px;
+  max-width: 31px;
+}
+
+#espacement {
+  width: 8%;
+  height: 12%;
+  top: 10%;
+  position: relative;
   margin-left: auto;
   margin-right: auto;
 }
 
-#espacement {
-  display: column;
-  display: block;
-  height: 80px;
-  text-align: center;
+img#poubelle {
+  width: 100%;
+  height: 100%;
+  max-width: 90px;
+  max-height: 91px;
 }
