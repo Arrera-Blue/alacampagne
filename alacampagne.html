@@ -7,9 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="viewport" content="height=device-height">
     <link rel="stylesheet" type="text/css" media="screen" href="alacampagne.css" />
-
+    <link rel="stylesheet" type="text/css" media="screen" href="dialogbox.css" />
 </head>
 <body>
+  <div id="white-background"></div>
+  <div id="dlgbox">
+    <div id="image-dlgBox"></div>
+    <div id="dlg-body"></div>
+    <div id="dlg-footer"></div>
+  </div>
   <div id="consignes">
     <p>Les animaux peuvent être ajoutés dans les différents enclos en les faisant glisser depuis les images à gauche, ou bien en les déplaçant d'un enclos à l'autre.
     On les supprime en les faisant glisser dans le trou du bas.</p>
@@ -59,6 +65,7 @@
         <img src="img/poule.png" id="animal4" class="animal4 animal" alt="animal4" draggable="true" ondragstart="drag(event)">
       </div>
   </div>
+  <script src="dialogbox.js" type="text/javascript"></script>
   <script src="alacampagne.js" type="text/javascript"></script>
 </body>
 </html>

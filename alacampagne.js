@@ -153,7 +153,7 @@ function verification() {
       }
   }
   if (! erreur) {
-    alert("Bravo !")
+    showDialog('Bravo !','img/happy-tux.png', 'left','0.3')
     document.getElementById("verifier").disabled = true;
     reinitialise();
   }
@@ -242,7 +242,7 @@ function allowDrop(ev) {
 
 function drag(ev) {
   var infosObjet;
-  
+
   function afficheImgZoom(animal) {
     switch(animal) {
       case 'animal1':
@@ -257,7 +257,7 @@ function drag(ev) {
         break;
       case 'animal3':
         var offsetX = zoomAnimal3.width / 2;
-        var offsetY = zoomAnimal3.height /2;      
+        var offsetY = zoomAnimal3.height /2;
         ev.dataTransfer.setDragImage(zoomAnimal3, offsetX, offsetY);
         break;
       case 'animal4':

@@ -61,8 +61,6 @@ p {
 
 #ligne1 {
   top: 12%;
-  background: red;
-  opacity: .5;
 }
 
 #ligne2 {
@@ -78,12 +76,10 @@ p {
 
 #pre1 {
   left: 5%;
-  background: blue;
 }
 
 #pre2 {
   left: 55%;
-  background: blue;
 }
 
 #pre3 {
@@ -91,7 +87,7 @@ p {
 }
 
 #pre4 {
-  left: 8%;
+  left: 55%;
 }
 
 @media screen and (orientation:portrait) {
@@ -180,6 +176,8 @@ p {
   height: 85%;
   width: 85%;
   position: relative;
+  opacity: .5;
+  background: red;
 }
 
 #enclos1, #enclos2, #enclos3, #enclos4 {
