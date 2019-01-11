@@ -12,6 +12,8 @@ body {
 
 p {
   margin: 5px 10px 5px 10px;
+  color: yellow;
+  font-weight: bold;
 }
 
 #consignes {
@@ -64,7 +66,7 @@ p {
 }
 
 #ligne2 {
-  top: 12%;
+  top: 13%;
   margin-left: -56vh;
 }
 
@@ -174,14 +176,18 @@ p {
   display: flex;
   flex-wrap: wrap;
   height: 85%;
-  width: 85%;
+  width: 95%;
   position: relative;
   opacity: .5;
   background: red;
 }
 
-#enclos1, #enclos2, #enclos3, #enclos4 {
-  left: 8%;
+#enclos1, #enclos2 {
+  left: 5%;
+}
+
+#enclos3, #enclos4 {
+
 }
 
 #reserve {
