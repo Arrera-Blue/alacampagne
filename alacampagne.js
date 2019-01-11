@@ -1,6 +1,7 @@
 var CtAnimaux = [0,0,0,0];
 var AnimalparEnclos = [];
 var imgAnimalparEnclos = [];
+var classAnimalparEnclos = [];
 
 var solution = [];
 var proposition = [];
@@ -160,7 +161,7 @@ function verification() {
 }
 
 function effaceAnimaux() {
-  var tab = document.getElementsByClassName("enclos");
+  var tab = document.getElementsByClassName("parc");
   for (var i = 0; i < tab.length; i++) {
     while (tab[i].firstChild) {
       tab[i].removeChild(tab[i].firstChild);
@@ -181,6 +182,10 @@ function reinitialise() {
     document.getElementById(IdErreur).innerHTML = "";
   }
   activeBtNiveau();
+  Modele1.style.backgroundImage = "";
+  Modele2.style.backgroundImage = "";
+  Modele3.style.backgroundImage = "";
+  Modele4.style.backgroundImage = "";
   Modele1.innerHTML = "";
   Modele2.innerHTML = "";
   Modele3.innerHTML = "";
@@ -222,15 +227,19 @@ function getImgAnimalparEnclos() {
     switch(AnimalparEnclos[i]) {
       case 0:
         imgAnimalparEnclos[i] = "img/lapin-mini.png";
+        classAnimalparEnclos[i] = "lapin-mini";
         break;
       case 1:
         imgAnimalparEnclos[i] = "img/mouton-mini.png";
+        classAnimalparEnclos[i] = "mouton-mini";
         break;
       case 2:
         imgAnimalparEnclos[i] = "img/vache-mini.png";
+        classAnimalparEnclos[i] = "vache-mini";
         break;
       case 3:
         imgAnimalparEnclos[i] = "img/poule-mini.png";
+        classAnimalparEnclos[i] = "poule-mini";
         break;
    }
   }
@@ -310,8 +319,12 @@ function drop(ev) {
 
 function afficheExercice() {
   getImgAnimalparEnclos();
-  Modele1.innerHTML = '<img src="' + imgAnimalparEnclos[0] + '"> ' + solution[AnimalparEnclos[0]][0];
-  Modele2.innerHTML = '<img src="' + imgAnimalparEnclos[1] + '"> ' + solution[AnimalparEnclos[1]][1];
-  Modele3.innerHTML = '<img src="' + imgAnimalparEnclos[2] + '"> ' + solution[AnimalparEnclos[2]][2];
-  Modele4.innerHTML = '<img src="' + imgAnimalparEnclos[3] + '"> ' + solution[AnimalparEnclos[3]][3];
+  Modele1.style.backgroundImage = "url('img/bulle.png')";
+  Modele2.style.backgroundImage = "url('img/bulle.png')";
+  Modele3.style.backgroundImage = "url('img/bulle.png')";
+  Modele4.style.backgroundImage = "url('img/bulle.png')";
+  Modele1.innerHTML = '<img src="' + imgAnimalparEnclos[0] + '" class="' + classAnimalparEnclos[0] + '"> ' + solution[AnimalparEnclos[0]][0];
+  Modele2.innerHTML = '<img src="' + imgAnimalparEnclos[1] + '" class="' + classAnimalparEnclos[1] + '"> ' + solution[AnimalparEnclos[1]][1];
+  Modele3.innerHTML = '<img src="' + imgAnimalparEnclos[2] + '" class="' + classAnimalparEnclos[2] + '"> ' + solution[AnimalparEnclos[2]][2];
+  Modele4.innerHTML = '<img src="' + imgAnimalparEnclos[3] + '" class="' + classAnimalparEnclos[3] + '"> ' + solution[AnimalparEnclos[3]][3];
 }
