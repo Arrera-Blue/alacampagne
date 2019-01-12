@@ -48,7 +48,6 @@ p {
   display: flex;
   flex-direction: column;
   width: 5%;
-  height: 100%;
   position: absolute;
   top: 15%;
 }
