@@ -160,6 +160,7 @@ function verification() {
   }
 }
 
+// Elimine les animaux des enclos
 function effaceAnimaux() {
   var tab = document.getElementsByClassName("parc");
   for (var i = 0; i < tab.length; i++) {
@@ -252,6 +253,7 @@ function allowDrop(ev) {
 function drag(ev) {
   var infosObjet;
 
+  // Grossit l'image de l'animal lors du drag
   function afficheImgZoom(animal) {
     switch(animal) {
       case 'animal1':
@@ -282,6 +284,7 @@ function drag(ev) {
   ev.dataTransfer.setData("text", infosObjet);
 }
 
+// Elimine les animaux des enclos quand on les fait glisser dans la zone de suppression
 function detruit(ev) {
   ev.preventDefault();
   var IdAnimal = getIdAnimal(ev.dataTransfer.getData("text"));
@@ -317,6 +320,7 @@ function drop(ev) {
     }
 }
 
+// Affiche ce que doivent contenir les enclos
 function afficheExercice() {
   getImgAnimalparEnclos();
   Modele1.style.backgroundImage = "url('img/bulle.png')";
