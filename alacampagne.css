@@ -51,7 +51,6 @@ p {
   height: 100%;
   position: absolute;
   top: 15%;
-  margin-left: 1%;
 }
 
 .ligne {
@@ -154,6 +153,7 @@ p {
 
 #reserve img.animal {
   width: 100%;
+  margin-left: 10%;
 }
 
 .enclos img.animal {
@@ -178,20 +178,11 @@ p {
   max-width: 31px;
 }
 
-#espacement {
-  width: 8%;
-  height: 12%;
-  top: 10%;
-  position: relative;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 img#poubelle {
   width: 100%;
   height: 100%;
-  max-width: 90px;
-  max-height: 91px;
+  max-width: 125px;
+  max-height: 80px;
 }
 
 @media screen and (orientation:portrait) {

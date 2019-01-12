@@ -17,7 +17,7 @@
     <div id="dlg-footer"></div>
   </div>
   <div id="consignes">
-    <p>Les animaux peuvent être ajoutés dans les différents enclos en les faisant glisser depuis les images à gauche, ou bien en les déplaçant d'un enclos à l'autre.<br/>On les supprime en les faisant glisser dans le trou du bas.</p>
+    <p>Les animaux peuvent être ajoutés dans les différents enclos en les faisant glisser depuis les images à gauche, ou bien en les déplaçant d'un enclos à l'autre.<br/>On les supprime en les faisant glisser dans le petit enclos de gauche.</p>
   </div>
 
   <div id="commandes">
@@ -53,11 +53,9 @@
           <div id="enclos4" alt="enclos" class="enclos parc" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
         </div>
         </div>
-        <div id="espacement">
-          <img src="img/trou.png" id="poubelle" ondrop="detruit(event)" ondragover="allowDrop(event)">
-        </div>
       </div>
       <div id="reserve" class="reserve enclos">
+        <img src="img/enclos.png" id="poubelle" ondrop="detruit(event)" ondragover="allowDrop(event)">
         <img src="img/lapin.png" id="animal1" class="animal1 animal" alt="animal1" draggable="true" ondragstart="drag(event)">
         <img src="img/mouton.png" id="animal2" class="animal2 animal" alt="animal2" draggable="true" ondragstart="drag(event)">
         <img src="img/vache.png" id="animal3" class="animal3 animal" alt="animal3" draggable="true" ondragstart="drag(event)">
