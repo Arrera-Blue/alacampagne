@@ -227,19 +227,19 @@ function getImgAnimalparEnclos() {
   for (var i=0; i<4; i++) {
     switch(AnimalparEnclos[i]) {
       case 0:
-        imgAnimalparEnclos[i] = "img/lapin-mini.png";
+        imgAnimalparEnclos[i] = "img/lapin.png";
         classAnimalparEnclos[i] = "lapin-mini";
         break;
       case 1:
-        imgAnimalparEnclos[i] = "img/mouton-mini.png";
+        imgAnimalparEnclos[i] = "img/mouton.png";
         classAnimalparEnclos[i] = "mouton-mini";
         break;
       case 2:
-        imgAnimalparEnclos[i] = "img/vache-mini.png";
+        imgAnimalparEnclos[i] = "img/vache.png";
         classAnimalparEnclos[i] = "vache-mini";
         break;
       case 3:
-        imgAnimalparEnclos[i] = "img/poule-mini.png";
+        imgAnimalparEnclos[i] = "img/poule.png";
         classAnimalparEnclos[i] = "poule-mini";
         break;
    }
