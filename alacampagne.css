@@ -166,6 +166,7 @@ p {
 #reserve img.animal {
   width: 100%;
   margin-left: 10%;
+  margintop: 10%;
 }
 
 .enclos img.animal {
