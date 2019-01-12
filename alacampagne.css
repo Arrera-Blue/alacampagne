@@ -16,12 +16,25 @@ p {
   font-weight: bold;
 }
 
-#consignes {
-  height: 5%;
+#zone-commande {
+  display: flex;
+  flex-direction: column;
+  height: 10%;
 }
+
+#consignes {
+  position: relative;
+  font-size: 1.8vh;
+  max-height: 80%;
+}
+
 #commandes {
+  position: relative;
   text-align: center;
-  height: 5%;
+}
+
+.bouton {
+  font-size: 1.5vh;
 }
 
 #zone-exercice {
@@ -185,6 +198,14 @@ img#poubelle {
 }
 
 @media screen and (orientation:portrait) {
+  #zone-commande {
+    height: 20%;
+  }
+
+  #zone-exercice {
+    height: 80%;
+  }
+
   .ligne {
     height: 28%;
     width: 100%;
@@ -225,3 +246,11 @@ img#poubelle {
   }
 }
 
+@media screen and (max-height: 480px) {
+  #consignes {
+    display: none;
+  }
+  .bouton {
+    font-size: 2vh;
+  }
+}
