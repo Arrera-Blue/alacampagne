@@ -154,7 +154,7 @@ function verification() {
       }
   }
   if (! erreur) {
-    showDialog('Bravo !','img/happy-tux.png', 'left','0.3')
+    showDialog('Bravo !',0.5,'img/happy-tux.png', 89, 91, 'left');
     document.getElementById("verifier").disabled = true;
     reinitialise();
   }
@@ -244,6 +244,7 @@ function getImgAnimalparEnclos() {
         break;
    }
   }
+
 }
 
 function allowDrop(ev) {

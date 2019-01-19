@@ -1,58 +1,86 @@
-var newImage = new Image();
-var imageBox = document.getElementById("image-dlgBox");
-// newImage.name = "imageDlgBox";
-
-function dlgExit(){
-    var whitebg = document.getElementById("white-background");
-    var dlg = document.getElementById("dlgbox");
-    whitebg.style.display = "none";
-    dlg.style.display = "none";
-    imageBox.removeChild(newImage);
+function creeElements() {
+  let ecranBlanc = document.createElement("div");
+  ecranBlanc.id = "ecran-blanc";
+  ecranBlanc.style.display = "none";
+  let dlgBox = document.createElement("div");
+  dlgBox.id = "dlg-box";
+  dlgBox.style.display = "none";
+  let dlgBody = document.createElement("div");
+  dlgBody.id = "dlg-body";
+  let dlgFooter = document.createElement("div");
+  dlgFooter.id = "dlg-footer";
+  dlgFooter.innerHTML = '<button onclick="dlgExit()">OK</button></div>';
+  document.body.appendChild(ecranBlanc);
+  document.body.appendChild(dlgBox);
+  dlgBox.appendChild(dlgBody);
+  dlgBox.appendChild(dlgFooter);
 }
 
-function showDialog(Texte, cheminImg = '', Place = 'left', Opacite = "0.5") {
-    var largeur;
-    var hauteur;
-    var whitebg = document.getElementById("white-background");
-    var dlg = document.getElementById("dlgbox");
-    var dlgBody = document.getElementById("dlg-body");
-    var dlgFooter = document.getElementById("dlg-footer");
+function dlgExit() {
+  let ecranBlanc = document.getElementById("ecran-blanc");
+  let dlgBox = document.getElementById("dlg-box");
+  document.body.removeChild(dlgBox);
+  document.body.removeChild(ecranBlanc);
+}
 
-    function positionne() {
-        let winWidth = window.innerWidth;
-        let winHeight = window.innerHeight;
-        dlg.style.left = 50 - (dlg.clientWidth / winWidth) * 50 + "%" ;
-        dlg.style.width = dlg.clientWidth + 40 + "px";
-        dlg.style.top = 50 - (dlg.clientHeight / winHeight) * 50 - 10 + "%" ;
-      }
+function showDialog(Texte, Opacite = "0.5", cheminImg = '', largeurImg = 0, hauteurImg = 0, Place = 'left') {
+  let largeurDlgBox;
+  let hauteurDlgBox;
 
-    //Charge l'image dans le DOM afin d'en connaitre les dimensions
-    newImage.src = cheminImg;
-    imageBox.appendChild(newImage);
-    setTimeout(function () {function chargeImage() {let imgs = document.images;
-    largeur = imgs['imageDlgBox'].width;
-    hauteur = imgs['imageDlgBox'].height; }},20);
-    //----------------
-    whitebg.style.display = "block";
-    whitebg.style.opacity = Opacite;
-    dlg.style.display = "flex";
-    dlg.style.flexDirection = "column";
-    switch(Place) {
-      case "left":
-        dlgBody.innerHTML = '<div><img src="' + cheminImg + '"></div><div id="dlg-texte">' + Texte + '</div>';
-        break;
-      case "right":
-        dlgBody.innerHTML = '<div id="dlg-texte">' + Texte + '</div><div><img src="' + cheminImg + '"></div>';
-        break;
-      case "top":
-        dlgBody.style.flexDirection = "column";
-        dlgBody.innerHTML = '<div><img src="' + cheminImg + '"></div><div id="dlg-texte">' + Texte + '</div>';
-        break;
-      case "bottom":
-        dlgBody.style.flexDirection = "column";
-        dlgBody.innerHTML = '<div id="dlg-texte">' + Texte + '</div><div><img src="' + cheminImg + '"></div>';
-        break;
-    }
-    dlgFooter.innerHTML = '<button onclick="dlgExit()">OK</button></div>';
-    setTimeout(function () {positionne()},20);
+  function positionne() {
+    let winWidth = window.innerWidth;
+    let winHeight = window.innerHeight;
+    dlgBox.style.left = 50 - (largeurDlgBox / winWidth) * 50 + "%" ;
+    dlgBox.style.width = largeurDlgBox + "px";
+    dlgBox.style.top = 50 - (hauteurDlgBox / winHeight) * 50 - 10 + "%" ;
+  }
+  creeElements();
+  let ecranBlanc = document.getElementById("ecran-blanc");
+  let dlgBox = document.getElementById("dlg-box");
+  let dlgBody = document.getElementById("dlg-body");
+  let dlgTexte = document.createElement("div");
+  dlgTexte.id = "dlg-texte";
+  let dlgImage = document.createElement("div");
+  dlgImage.id = "dlg-image";
+  dlgImage.style.backgroundImage = "url(" + cheminImg + ")";
+  dlgImage.style.backgroundSize = "contain";
+  dlgImage.style.backgroundRepeat = "no-repeat";
+  dlgImage.style.backgroundPosition = "center";
+
+  ecranBlanc.style.display = "block";
+  ecranBlanc.style.opacity = Opacite;
+  dlgBox.style.display = "flex";
+  dlgBox.style.flexDirection = "column";
+  // Détermine les dimensions de la boîte de dialogue avant insertion de l'image
+  dlgTexte.innerHTML = Texte;
+  dlgBody.appendChild(dlgTexte);
+  largeurDlgBox = dlgBox.clientWidth;
+  hauteurDlgBox = dlgBox.clientHeight;
+  switch(Place) {
+    case "left":
+      largeurDlgBox += largeurImg;
+      if (hauteurImg > hauteurDlgBox) { hauteurDlgBox =  hauteurImg;}
+      dlgBody.insertBefore(dlgImage, dlgTexte);
+      break;
+    case "right":
+      largeurDlgBox += largeurImg;
+      if (hauteurImg > hauteurDlgBox) { hauteurDlgBox =  hauteurImg;}
+      dlgBody.appendChild(dlgImage);
+      break;
+    case "top":
+      hauteurDlgBox +=  hauteurImg;
+      if (largeurImg > largeurDlgBox) { largeurDlgBox =  largeurImg;}
+      dlgBody.style.flexDirection = "column";
+      dlgBody.insertBefore(dlgImage, dlgTexte);
+      break;
+    case "bottom":
+      hauteurDlgBox += hauteurImg;
+      if (largeurImg > largeurDlgBox) { largeurDlgBox =  largeurImg;}
+      dlgBody.style.flexDirection = "column";
+      dlgBody.appendChild(dlgImage);
+      break;
+  }
+  dlgImage.style.width = largeurImg + "px";
+  dlgImage.style.height = hauteurImg + "px";
+  positionne();
 }
