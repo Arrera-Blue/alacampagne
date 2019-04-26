@@ -60,9 +60,9 @@ p {
 #reserve {
   display: flex;
   flex-direction: column;
-  width: 5%;
+  width: 10%;
   position: absolute;
-  top: 15%;
+  top: 5%;
 }
 
 .ligne {
@@ -74,7 +74,7 @@ p {
 }
 
 #ligne1 {
-  top: 12%;
+  top: 10%;
 }
 
 #ligne2 {
@@ -196,7 +196,27 @@ img#poubelle {
   width: 100%;
   height: 100%;
   max-width: 125px;
-  max-height: 80px;
+  max-height: 144px;
+}
+
+@media screen and (max-width: 1000px) {
+
+  .ligne {
+    left: 55%;
+  }
+
+  #ligne1 {
+    top: 15%;
+    height: 32%;
+  }
+
+  #ligne2 {
+    top: 14%;
+    height: 30%;
+  }
+  #pre2, #pre4 {
+    left: 50%;
+  }
 }
 
 @media screen and (orientation:portrait) {
@@ -215,12 +235,8 @@ img#poubelle {
     left: 0;
   }
 
-  #ligne1 {
-    top: 20%;
-  }
-
-  #ligne2 {
-    top: 20%;
+   #ligne2 {
+    top: 15%;
     margin-left: auto;
   }
 
@@ -237,14 +253,56 @@ img#poubelle {
   }
 
   #pre3 {
-    left: %;
+    left: 8%;
   }
 
   #pre4 {
-    left: 46%;
+    left: 48%;
   }
+
   #enclos3, #enclos4 {
     height: 70%;
+  }
+
+  img#poubelle {
+    max-height: 15%;
+  }
+}
+
+
+@media screen and (max-width: 800px) {
+
+  #ligne1 {
+    top: 22%;
+  }
+
+  #ligne2 {
+    height: 25%;
+  }
+}
+
+@media screen and (max-width: 700px) {
+
+  #ligne1 {
+    top: 20%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #ligne1 {
+    top: 22%;
+  }
+  #ligne2 {
+    height: 25%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #ligne1 {
+    top: 30%;
+  }
+  #ligne2 {
+    height: 15%;
   }
 }
 
