@@ -225,11 +225,11 @@ p {
   }
 
   .ligne {
-    height: 16%;
+    height: 14%;
   }
 
   #ligne1, #ligne2 {
-    top: 22%;
+    top: 24%;
   }
 
   .pre {
@@ -237,7 +237,7 @@ p {
   }
 
   #pre1 {
-    left: 32%;
+    left: 34%;
   }
 
   #pre2 {
@@ -245,7 +245,7 @@ p {
   }
 
   #pre3 {
-    left: 34%;
+    left: 38%;
   }
 
   #reserve {
@@ -258,11 +258,6 @@ p {
 
   #reserve-haut img#poubelle {
     max-height: 72px;
-  }
-
-  #reserve-haut img.animal {
-    width: auto;
-    max-height: 30px;
   }
 }
 
@@ -292,7 +287,7 @@ p {
   }
 
   #pre3 {
-    left: 34%;
+    left: 35%;
   }
 
   #reserve {
@@ -305,11 +300,6 @@ p {
 
   #reserve-haut img#poubelle {
     max-height: 72px;
-  }
-
-  #reserve-haut img.animal {
-    width: auto;
-    max-height: 30px;
   }
 }
 
@@ -342,7 +332,7 @@ p {
   #pre3 {
     left: 32%;
   }
-  
+
   #reserve {
     display: none;
   }
@@ -353,11 +343,6 @@ p {
 
   #reserve-haut img#poubelle {
     max-height: 72px;
-  }
-
-  #reserve-haut img.animal {
-    width: auto;
-    max-height: 30px;
   }
 }
 
@@ -399,7 +384,7 @@ p {
  }
 
 @media (min-aspect-ratio: 28/38) and (max-aspect-ratio: 33/38) {
-  
+
   .ligne {
     height: 26%;
   }
@@ -411,12 +396,12 @@ p {
   .pre {
     width: 30%;
   }
-  #pre1, pre3 {
-    left: 20%;
+  #pre1 {
+    left: 23%;
   }
 
   #pre3 {
-    left: 22%;
+    left: 25%;
   }
 
   #reserve {
@@ -562,4 +547,11 @@ p {
   #reserve img#poubelle {
     max-height: 72px;
   }
+}
+
+@media screen and (max-width: 420px) {
+#reserve-haut img.animal {
+  width: auto;
+  max-height: 30px;
+}
 }
