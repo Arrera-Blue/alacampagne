@@ -219,43 +219,81 @@ p {
   margin-top: 5%;
 }
 
-@media (min-aspect-ratio: 1/10) and (max-aspect-ratio: 19/38) {
+@media (min-aspect-ratio: 1/10) and (max-aspect-ratio: 15/38) {
   #zone-commande {
     height: 20%;
   }
-
+  #zone-exercice {
+    height: 80%;
+  }
   .ligne {
-    height: 14%;
+    height: 10%;
+    width: 66vh;
   }
-
   #ligne1, #ligne2 {
-    top: 24%;
+    top: 29%;
   }
-
   .pre {
-    width: 18%;
+    width: 16%;
   }
-
   #pre1 {
-    left: 34%;
+    left: 58%;
   }
-
   #pre2 {
-    left: 52%;
+    left: 78%;
   }
-
   #pre3 {
-    left: 38%;
+    left: 66%;
   }
-
+  #pre4 {
+    left: 84%;
+  }
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
+  #reserve-haut img#poubelle {
+    max-height: 72px;
+  }
+}
 
+@media (min-aspect-ratio: 15/38) and (max-aspect-ratio: 19/38) {
+  #zone-commande {
+    height: 20%;
+  }
+  #zone-exercice {
+    height: 80%;
+  }
+  .ligne {
+    height: 14%;
+    width: 66vh;
+  }
+  #ligne1, #ligne2 {
+    top: 25%;
+  }
+  #ligne2 {
+    width: 72vh;
+  }
+  .pre {
+    width: 20%;
+  }
+  #pre1, #pre3 {
+    left: 56%;
+  }
+  #pre2 {
+    left: 79%;
+  }
+  #pre4 {
+    left: 76%;
+  }
+  #reserve {
+    display: none;
+  }
+  #reserve-haut {
+    display: flex;
+  }
   #reserve-haut img#poubelle {
     max-height: 72px;
   }
@@ -265,39 +303,40 @@ p {
   #zone-commande {
     height: 20%;
   }
-
+  #zone-exercice {
+    height: 80%;
+  }
   .ligne {
     height: 16%;
+    width: 74vh;
   }
-
-  #ligne1, #ligne2 {
+  #ligne1 {
     top: 22%;
   }
-
+  #ligne2 {
+    top: 22%;
+  }
   .pre {
-    width: 18%;
+    width: 22%;
   }
-
   #pre1 {
-    left: 32%;
+    left: 42%;
   }
-
   #pre2 {
-    left: 52%;
+    left: 70%;
   }
-
   #pre3 {
-    left: 35%;
+    left: 46%;
   }
-
+  #pre4 {
+    left: 75%;
+  }
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
-
   #reserve-haut img#poubelle {
     max-height: 72px;
   }
@@ -307,40 +346,40 @@ p {
   #zone-commande {
     height: 15%;
   }
-
-  #ligne1 {
-    top: 20%;
+  #zone-exercice {
+    height: 85%;
+  }
+  .ligne {
     height: 18%;
+    width: 80vh;
   }
-
+  #ligne1 {
+    top: 18%;
+  }
   #ligne2 {
-    top: 22%;
-    height: 16%;
+    top: 20%;
   }
-
   .pre {
-    width: 20%;
+    width: 24%;
   }
-
   #pre1 {
-    left: 28%;
+    left: 36%;
   }
   #pre2 {
-    left: 52%;
+    left: 66%;
   }
-
   #pre3 {
-    left: 32%;
+    left: 40%;
   }
-
+  #pre4 {
+    left: 70%;
+  }
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
-
   #reserve-haut img#poubelle {
     max-height: 72px;
   }
@@ -349,65 +388,66 @@ p {
 @media (min-aspect-ratio: 25/38) and (max-aspect-ratio: 28/38) {
   .ligne {
     height: 22%;
+    width: 82vh;
   }
   #ligne1, #ligne2 {
     top: 16%;
   }
-
   .pre {
     width: 26%;
   }
-
   #pre1 {
-    left: 24%;
+    left: 32%;
   }
-
   #pre2 {
-    left: 52%;
+    left: 64%;
   }
-
   #pre3 {
-    left: 26%;
+    left: 34%;
   }
-
+  #pre4 {
+    left: 68%;
+  }
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
-
   #reserve-haut img#poubelle {
     max-height: 72px;
   }
  }
 
 @media (min-aspect-ratio: 28/38) and (max-aspect-ratio: 33/38) {
-
   .ligne {
     height: 26%;
+    width: 86vh;
   }
-
-  #ligne1, #ligne2 {
+  #ligne1 {
+    top: 13%;
+  }
+  #ligne2 {
     top: 12%;
   }
-
   .pre {
     width: 30%;
   }
   #pre1 {
-    left: 23%;
+    left: 26%;
   }
-
+  #pre2 {
+    left: 62%;
+  }
+  #pre4 {
+    left: 64%;
+  }
   #pre3 {
-    left: 25%;
+    left: 28%;
   }
-
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
@@ -416,27 +456,26 @@ p {
 @media (min-aspect-ratio: 33/38) and (max-aspect-ratio: 36/38) {
   .ligne {
     height: 28%;
+    width: 92vh;
   }
   #ligne1, #ligne2 {
-    top: 8%;
+    top: 10%;
   }
-
   .pre {
     width: 32%;
   }
-
   #pre1, #pre3 {
-    left: 18%;
+    left: 20%;
   }
-
-  #pre2, #pre4 {
-    left: 54%;
+  #pre2 {
+    left: 58%;
   }
-
+  #pre4 {
+    left: 60%;
+  }
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
@@ -447,34 +486,28 @@ p {
     left: 58%;
     height: 32%;
   }
-
   #ligne1, #ligne2 {
     top: 6%;
   }
-
+  #ligne1 {
+    width: 88vh;
+  }
   #ligne2 {
     height: 28%;
+    width: 90vh;
   }
-
   .pre {
     width: 34%;
   }
-  #pre1 {
-    left: 5%;
-  }
-
-  #pre3 {
+  #pre1, #pre3 {
     left: 8%;
   }
-
   #pre2, #pre4 {
-    left: 46%;
+    left: 52%;
   }
-
   #reserve {
     display: none;
   }
-
   #reserve-haut {
     display: flex;
   }
@@ -483,41 +516,43 @@ p {
 @media (min-aspect-ratio: 39/38) and (max-aspect-ratio: 36/33) {
   .ligne {
     left: 56%;
+    width: 96vh;
   }
-
   #ligne1 {
-    top : 12%;
+    top : 16%;
+    width: 94vh;
   }
-
   .pre {
-    width: 36%;
+    width: 38%;
   }
-
-  #pre1 {
-    left: 5%;
+  #pre1, #pre3 {
+    left: 7%;
   }
-
-  #pre3 {
-    left: 4%;
-  }
-
   #pre2, #pre4 {
-    left: 48%;
+    left: 50%;
+  }
+  #reserve img.animal {
+    height: auto;
+    max-width: 30px;
   }
 }
-
 
 @media (min-aspect-ratio: 36/33) and (max-aspect-ratio: 36/29) {
   .ligne {
     left: 53%;
-    top: 18%;
   }
-
+  #ligne1 {
+    top: 12%;
+  }
   #pre3 {
-    left: 3%;
+    left: 7%;
   }
   #pre2, #pre4 {
     left: 52%;
+  }
+  #reserve img.animal {
+    height: auto;
+    max-width: 30px;
   }
 }
 
@@ -525,16 +560,13 @@ p {
   #consignes {
     display: none;
   }
-
   .bouton {
     font-size: 2vh;
   }
-
   #reserve-haut img.animal {
     width: auto;
     max-height: 30px;
   }
-
   #reserve-haut img#poubelle {
     max-height: 72px;
   }
@@ -554,4 +586,9 @@ p {
   width: auto;
   max-height: 30px;
 }
+
+@media screen and (max-width: 240px) {
+  #zone-exercice {
+    background-size: 240px auto;
+  }
 }
