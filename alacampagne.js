@@ -307,15 +307,27 @@ function drop(ev) {
   var IdAnimal = getIdAnimal(ev.dataTransfer.getData("text"));
   var IdDepart = getIdAccueil(ev.dataTransfer.getData("text"));
   var NoEnclos = getIndiceEnclos(ev.target.id);
-  if ((IdDepart === "reserve") && (ev.target.id.substring(0,6) === "enclos")) {
+  if ((IdDepart === "reserve") && ((ev.target.id.substring(0,6) === "enclos") || (ev.target.parentNode.id.substring(0,6) === "enclos"))) {
     var nodeCopy = document.getElementById(IdAnimal).cloneNode(true);
     nodeCopy.id = Animal + "_" + CtAnimaux[NoAnimal];
-    ev.target.appendChild(nodeCopy);
+    if (ev.target.id.substring(0,6) === "enclos") {
+      ev.target.appendChild(nodeCopy);
+      }
+      else {
+        ev.target.parentNode.appendChild(nodeCopy);
+        NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
+    }
     CtAnimaux[NoAnimal] += 1;
     proposition[NoAnimal][NoEnclos] += 1;
     }
-    else if ((IdDepart.substring(0,6) === "enclos")  && (ev.target.id.substring(0,6) === "enclos")) {
-      ev.target.appendChild(document.getElementById(IdAnimal));
+    else if ((IdDepart.substring(0,6) === "enclos")  && ((ev.target.id.substring(0,6) === "enclos") || (ev.target.parentNode.id.substring(0,6) === "enclos"))) {
+      if (ev.target.id.substring(0,6) === "enclos") {
+        ev.target.appendChild(document.getElementById(IdAnimal));
+        }
+        else {
+          ev.target.parentNode.appendChild(document.getElementById(IdAnimal));
+          NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
+      }
       proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;
       proposition[NoAnimal][NoEnclos] += 1;
     }
