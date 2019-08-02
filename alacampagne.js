@@ -1,6 +1,7 @@
 var CtAnimaux = [0,0,0,0];
 var AnimalparEnclos = [];
 var imgAnimalparEnclos = [];
+var imgEnclos = ['url("img/enclos-lapins.svg")','url("img/enclos-moutons.svg")','url("img/enclos-vaches.svg")','url("img/enclos-poules.svg")'];
 var classAnimalparEnclos = [];
 
 var solution = [];
@@ -23,17 +24,24 @@ zoomAnimal4.src = "img/poule-zoom.png";
 
 var btNiveau1 = document.getElementById("Niveau1");
 var btNiveau2 = document.getElementById("Niveau2");
-var btNewExo = document.getElementById("newExo");
 var btVerif = document.getElementById("verifier");
-btNiveau1.addEventListener("click", defNiveau1);
-btNiveau2.addEventListener("click", defNiveau2);
-btNewExo.addEventListener("click", nouvelExercice);
 btVerif.addEventListener("click", verification);
 
 var Modele1 = document.getElementById("modele1");
 var Modele2 = document.getElementById("modele2");
 var Modele3 = document.getElementById("modele3");
 var Modele4 = document.getElementById("modele4");
+
+var Pres = [];
+Pres[0] = document.getElementById("pre1");
+Pres[1] = document.getElementById("pre2");
+Pres[2] = document.getElementById("pre3");
+Pres[3] = document.getElementById("pre4");
+
+var Pre1 = document.getElementById("pre1");
+var Pre2 = document.getElementById("pre2");
+var Pre3 = document.getElementById("pre3");
+var Pre4 = document.getElementById("pre4");
 
 function alea(min,max) {
   var nb = min + (max-min+1) * Math.random();
@@ -88,13 +96,13 @@ function desactiveBtNiveau() {
 function defNiveau1() {
   difficulte = btNiveau1.value;
   desactiveBtNiveau();
-  document.getElementById("newExo").disabled = false;
+  nouvelExercice();
 }
 
 function defNiveau2() {
   difficulte = btNiveau2.value;
   desactiveBtNiveau();
-  document.getElementById("newExo").disabled = false;
+  nouvelExercice();
 }
 
 function tirageAnimaux() {
@@ -110,6 +118,7 @@ function tirageAnimaux() {
       valeurs = aleaDifferent(10,20,4);
       break;
   }
+
   solution[0][EnclosAleatoire[0]-1] = valeurs[0];
   solution[1][EnclosAleatoire[1]-1] = valeurs[1];
   solution[2][EnclosAleatoire[2]-1] = valeurs[2];
@@ -117,11 +126,30 @@ function tirageAnimaux() {
   for (var i=0; i<4; i++) {
     AnimalparEnclos[EnclosAleatoire[i]-1] = i;
   }
+  dessineEnclos();
+}
+
+function dessineEnclos() {
+  for (var i=0; i<4; i++) {
+    switch(AnimalparEnclos[i]) {
+      case 0:
+        Pres[i].style.backgroundImage = imgEnclos[0];
+        break;
+      case 1:
+        Pres[i].style.backgroundImage = imgEnclos[1];
+        break;
+      case 2:
+        Pres[i].style.backgroundImage = imgEnclos[2];
+        break;
+      case 3:
+        Pres[i].style.backgroundImage = imgEnclos[3];
+        break;
+    }
+  }
 }
 
 function nouvelExercice() {
   tirageAnimaux();
-  document.getElementById("newExo").disabled = true;
   afficheExercice();
   document.getElementById("verifier").disabled = false;
 }
