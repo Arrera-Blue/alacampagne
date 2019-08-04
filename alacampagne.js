@@ -361,7 +361,7 @@ function drop(ev) {
     }
 }
 
-// Affiche ce que doivent contenir les enclos
+// Affiche le nombre d'animaux à placer dans les enclos
 function afficheExercice() {
   getImgAnimalparEnclos();
   Modele1.style.backgroundImage = "url('img/bulle.png')";

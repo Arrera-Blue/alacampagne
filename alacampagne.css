@@ -56,10 +56,10 @@ p {
   padding: 0;
   background-repeat: no-repeat;
   z-index: 10;
-  top: 70%;
+  top: 80%;
   left: 10%;
-  width: 90%;
-  height: 30%;
+  width: 75%;
+  height: 20%;
 }
 
 #moulin {
@@ -95,9 +95,21 @@ p {
   background-repeat: no-repeat;
   z-index: 10;
   top: 35%;
-  left: 71%;
-  width: 30%;
+  left: 73%;
+  width: 27%;
   height: 40%;
+}
+
+#tracteur {
+  position: absolute;
+  background-image: url(img/tracteur.svg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: 10;
+  top: 70%;
+  height: 30%;
+  width: 20%;
+  left: 80%;
 }
 
 #action {
@@ -142,34 +154,35 @@ p {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  z-index:1;
 }
 
 #pre1 {
   /* left: 5%; */
   background-image: url("img/enclos-lapins.svg");
   position: relative;
-  z-index: 1;
+  /* z-index: 1; */
 }
 
 #pre2 {
   /* left: 55%; */
   background-image: url("img/enclos-moutons.svg");
   position: relative;
-  z-index: 1;
+  /* z-index: 1; */
 }
 
 #pre3 {
   /* left: 5%; */
   background-image: url("img/enclos-poules.svg");
   position: relative;
-  z-index: 1;
+  /* z-index: 1; */
 }
 
 #pre4 {
   /* left: 55%; */
   background-image: url("img/enclos-vaches.svg");
   position: relative;
-  z-index: 1;
+  /* z-index: 1; */
 }
 
 .modele {
@@ -179,6 +192,10 @@ p {
   width: 25%;
   height: 15%;
   font-size: 3vmin;
+  margin-left: 15%;
+  padding-top: 5px;
+
+padding-bottom: 5px;
 }
 
 .modele img {
@@ -221,13 +238,16 @@ p {
   display: flex;
   flex-wrap: wrap;
   height: 70%;
-  width: 80%;
+  width: 75%;
+  background-color: red;
+  opacity: 0.5;
 }
 
 #enclos1, #enclos2 {
   /* left: 5%; */
   margin-left: 14%;
   margin-top: 15%;
+  height: 64%;
 }
 
 #enclos3, #enclos4 {
@@ -284,8 +304,68 @@ img.animal1 {
   margin-top: 5%;
 }
 
-@media screen and (orientation: portrait) {
+@media (min-aspect-ratio: 16/11) {
+  .enclos {
+    width: 65%;
+  }
+  #enclos1, #enclos2 {
+    margin-top: 15%;
+    height: 62%;
+  }
+  #enclos1, #enclos3 {
+    width: 68%;
+  }
+  #enclos1 {
+    margin-left: 17%;
+  }
+  #enclos3 {
+    margin-left: 20%;
+  }
 
+  #enclos2, #enclos4 {
+    margin-left: 20%;
+  }
+}
+
+@media (min-aspect-ratio: 18/11) {
+  #enclos1, #enclos2 {
+    height: 56%;
+  }
+  #enclos1 {
+    margin-left: 19%;
+    width: 65%;
+  }
+  #enclos2, #enclos4 {
+    margin-left: 22%;
+  }
+  #enclos2 {
+    width: 60%;
+  }
+  #enclos3 {
+    margin-left: 22%;
+    width: 62%;
+  }
+  #modele4 {
+    margin-left: 20%;
+  }
+  #enclos4 {
+    margin-left: 25%;
+    width: 56%;
+  }
+}
+
+@media screen and (orientation: portrait) {
+  #zone-exercice {
+    flex-direction: column;
+  }
+  #reserve {
+    flex-direction: row;
+    height: 10%;
+  }
+  #action {
+    height: 88%;
+    margin-top: 2%;
+  }
 }
 
 @media screen and (max-height: 480px) {
