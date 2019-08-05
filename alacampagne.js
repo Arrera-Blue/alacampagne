@@ -307,6 +307,11 @@ function drag(ev) {
         break;
     }
   }
+  //Place les images en arrière plan pour autoriser le glisser-déposer
+  let Eolienne =document.getElementById('eolienne');
+  let Arbre = document.getElementById('arbre');
+  Eolienne.style.zIndex = '-1';
+  Arbre.style.zIndex = '-1';
 
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
   afficheImgZoom(ev.target.alt);
@@ -359,6 +364,11 @@ function drop(ev) {
       proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;
       proposition[NoAnimal][NoEnclos] += 1;
     }
+    // Remet les images au premier plan
+    let Eolienne = document.getElementById('eolienne');
+    let Arbre = document.getElementById('arbre');
+    Eolienne.style.zIndex = '10';
+    Arbre.style.zIndex = '10';
 }
 
 // Affiche le nombre d'animaux à placer dans les enclos

@@ -62,9 +62,9 @@ p {
   height: 20%;
 }
 
-#moulin {
+#eolienne {
   position: absolute;
-  background-image: url(img/moulin.svg);
+  background-image: url(img/eolienne.svg);
   background-position: center center;
   background-repeat: no-repeat;
   z-index: 10;
@@ -126,7 +126,6 @@ p {
   width: 10%;
   position: relative;
   top: 5%;
-  /* z-index: 200; */
 }
 
 .ligne {
@@ -161,28 +160,23 @@ p {
   /* left: 5%; */
   background-image: url("img/enclos-lapins.svg");
   position: relative;
-  /* z-index: 1; */
 }
 
 #pre2 {
   /* left: 55%; */
   background-image: url("img/enclos-moutons.svg");
   position: relative;
-  /* z-index: 1; */
 }
 
 #pre3 {
-  /* left: 5%; */
   background-image: url("img/enclos-poules.svg");
   position: relative;
-  /* z-index: 1; */
 }
 
 #pre4 {
   /* left: 55%; */
   background-image: url("img/enclos-vaches.svg");
   position: relative;
-  /* z-index: 1; */
 }
 
 .modele {
@@ -237,22 +231,21 @@ padding-bottom: 5px;
 .enclos {
   display: flex;
   flex-wrap: wrap;
-  height: 70%;
   width: 75%;
-  background-color: red;
-  opacity: 0.5;
+/*   background-color: red;
+  opacity: 0.5; */
 }
 
 #enclos1, #enclos2 {
-  /* left: 5%; */
   margin-left: 14%;
-  margin-top: 15%;
-  height: 64%;
+  margin-top: 20%;
+  height: 58%;
 }
 
 #enclos3, #enclos4 {
   margin-left: 15%;
   margin-top: 5%;
+  height: 64%;
 }
 
 #reserve img.animal {
@@ -272,6 +265,7 @@ padding-bottom: 5px;
 .enclos img.animal {
   height: 20%;
   width: auto;
+  z-index: 100;
 }
 
 img.animal1 {
@@ -329,7 +323,8 @@ img.animal1 {
 
 @media (min-aspect-ratio: 18/11) {
   #enclos1, #enclos2 {
-    height: 56%;
+    margin-top: 12%;
+    height: 60%;
   }
   #enclos1 {
     margin-left: 19%;
@@ -345,12 +340,112 @@ img.animal1 {
     margin-left: 22%;
     width: 62%;
   }
-  #modele4 {
+  #modele3, #modele4 {
     margin-left: 20%;
   }
   #enclos4 {
     margin-left: 25%;
     width: 56%;
+  }
+}
+
+@media (min-aspect-ratio: 20/11) {
+  #modele3, #modele4 {
+    margin-left: 24%;
+  }
+  #enclos1 {
+    margin-left: 22%;
+    width: 56%;
+  }
+  #enclos2, #enclos3 {
+    margin-left: 25%;
+    width: 52%;
+  }
+  #enclos4 {
+    margin-left: 26%;
+    width: 52%;
+  }
+}
+
+@media (min-aspect-ratio: 22/11) {
+  #modele1, #modele2, #modele3, #modele4 {
+    margin-left: 25%;
+    margin-right: 40%;
+  }
+  #enclos1 {
+    margin-left: 25%;
+    width: 52%;
+  }
+  #enclos2, #enclos3 {
+    margin-left: 28%;
+    width: 46%;
+  }
+  #enclos4 {
+    margin-left: 30%;
+    width: 44%;
+  }
+}
+
+@media (min-aspect-ratio: 24/11) {
+  #enclos1 {
+    margin-left: 29%;
+    width: 43%;
+    margin-top: 10%;
+  }
+  #enclos2, #enclos3 {
+    margin-left: 31%;
+    width: 38%;
+  }
+  #enclos2 {
+    margin-top: 10%;
+    height: 56%;
+  }
+  #enclos4 {
+    margin-left: 32%;
+    width: 38%;
+  }
+}
+
+@media (min-aspect-ratio: 30/11) {
+  #enclos1 {
+    margin-left: 32%;
+    width: 38%;
+    margin-top: 8%;
+  }
+  #enclos2 {
+    margin-top: 8%;
+    height: 58%;
+    margin-left: 34%;
+    width: 35%;
+  }
+  #enclos3 {
+    margin-left: 33%;
+    width: 35%;
+    height: 66%;
+  }
+  #enclos4 {
+    margin-left: 35%;
+    width: 33%;
+  }
+}
+@media (min-aspect-ratio: 36/11) {
+  #enclos1 {
+    margin-top: 6%;
+    margin-left: 35%;
+    width: 30%;
+  }
+  #enclos2 {
+    margin-top: 6%;
+    margin-left: 37%;
+    width: 28%;
+  }
+  #enclos3 {
+    margin-left: 36%;
+    width: 28%;
+  }
+  #enclos4 {
+    margin-left: 37%;
+    width: 27%;
   }
 }
 
@@ -361,6 +456,7 @@ img.animal1 {
   #reserve {
     flex-direction: row;
     height: 10%;
+    top: 1%;
   }
   #action {
     height: 88%;
@@ -368,6 +464,68 @@ img.animal1 {
   }
 }
 
-@media screen and (max-height: 480px) {
+@media screen and (max-aspect-ratio: 9/11) {
+  #enclos1, #enclos2 {
+    margin-top: 26%;
+    height: 50%;
+  }
+  #enclos3, #enclos4 {
+    margin-top: 16%;
+    height: 58%;
+  }
+  @media screen and (max-aspect-ratio: 8/11) {
+    #enclos1, #enclos2 {
+      margin-top: 34%;
+      height: 40%;
+    }
+    #enclos3, #enclos4 {
+      margin-top: 22%;
+      height: 50%;
+    }
+  }
 
+@media screen and (max-aspect-ratio: 7/11) {
+  #consignes {
+    display: none;
+  }
+  #commandes {
+    padding-top: 5%;
+  }
+  #reserve {
+    height: 5%;
+  }
+  #enclos1, #enclos2 {
+    margin-top: 40%;
+    height: 36%;
+  }
+  #enclos3, #enclos4 {
+    margin-top: 28%;
+    height: 44%;
+  }
+  .modele {
+    width: 35%;
+    margin-top: 10%;
+  }
+}
+
+@media screen and (max-aspect-ratio: 6/11) {
+  #enclos1, #enclos2 {
+    margin-top: 50%;
+    height: 30%;
+  }
+  #enclos3, #enclos4 {
+    margin-top: 36%;
+    height: 38%;
+  }
+}
+
+@media screen and (max-aspect-ratio: 5/11) {
+  #enclos1, #enclos2 {
+    margin-top: 60%;
+    height: 25%;
+  }
+  #enclos3, #enclos4 {
+    margin-top: 50%;
+    height: 30%;
+  }
 }
