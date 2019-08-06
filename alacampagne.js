@@ -318,6 +318,14 @@ function drag(ev) {
   ev.dataTransfer.setData("text", infosObjet);
 }
 
+function finDrag(ev) {
+  // Remet les images au premier plan
+  let Eolienne = document.getElementById('eolienne');
+  let Arbre = document.getElementById('arbre');
+  Eolienne.style.zIndex = '10';
+  Arbre.style.zIndex = '10';
+}
+
 // Elimine les animaux des enclos quand on les fait glisser dans la zone de suppression
 function detruit(ev) {
   ev.preventDefault();
@@ -364,11 +372,6 @@ function drop(ev) {
       proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;
       proposition[NoAnimal][NoEnclos] += 1;
     }
-    // Remet les images au premier plan
-    let Eolienne = document.getElementById('eolienne');
-    let Arbre = document.getElementById('arbre');
-    Eolienne.style.zIndex = '10';
-    Arbre.style.zIndex = '10';
 }
 
 // Affiche le nombre d'animaux à placer dans les enclos
