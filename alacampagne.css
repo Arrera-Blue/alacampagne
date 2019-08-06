@@ -235,8 +235,6 @@ padding-bottom: 5px;
   display: flex;
   flex-wrap: wrap;
   width: 75%;
-  background-color: red;
-  opacity: 0.5;
   margin-top: -12%;
 }
 
@@ -491,24 +489,36 @@ img.animal1 {
     height: 88%;
     margin-top: 2%;
   }
+  #eolienne {
+    top: 42%;
+    left: 25%;
+  }
+
+  #fermier {
+    top: 40%;
+    left: 45%;
+  }
+  #enclos3, #enclos4 {
+    margin-left: 15%;
+    height: 64%;
+  }
 }
 
 @media screen and (max-aspect-ratio: 9/11) {
   #enclos1, #enclos2 {
-    margin-top: 26%;
     height: 50%;
   }
   #enclos3, #enclos4 {
-    margin-top: 16%;
     height: 58%;
   }
   @media screen and (max-aspect-ratio: 8/11) {
+    #eolienne {
+      top: 45%;
+    }
     #enclos1, #enclos2 {
-      margin-top: 34%;
       height: 40%;
     }
     #enclos3, #enclos4 {
-      margin-top: 22%;
       height: 50%;
     }
   }
@@ -524,37 +534,33 @@ img.animal1 {
     height: 5%;
   }
   #enclos1, #enclos2 {
-    margin-top: 40%;
+    margin-top: -20%;
     height: 36%;
   }
   #enclos3, #enclos4 {
-    margin-top: 28%;
+    margin-top: -20%;
     height: 44%;
-  }
-  .modele {
-    width: 35%;
-    margin-top: 10%;
   }
 }
 
 @media screen and (max-aspect-ratio: 6/11) {
   #enclos1, #enclos2 {
-    margin-top: 50%;
+    margin-top: -18%;
     height: 30%;
   }
   #enclos3, #enclos4 {
-    margin-top: 36%;
+    margin-top: -20%;
     height: 38%;
   }
 }
 
 @media screen and (max-aspect-ratio: 5/11) {
   #enclos1, #enclos2 {
-    margin-top: 60%;
+    margin-top: -25%;
     height: 25%;
   }
   #enclos3, #enclos4 {
-    margin-top: 50%;
+    margin-top: -25%;
     height: 30%;
   }
 }
