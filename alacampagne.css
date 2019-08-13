@@ -10,6 +10,11 @@ body {
   padding:0;
   font-family: "Arial", "Helvetica", sans-serif;
   -webkit-user-select: none;
+  overflow: hidden;
+}
+
+#reserve {
+    z-index: 20;
 }
 
 p {
@@ -39,15 +44,6 @@ p {
   font-size: 1.4vh;
 }
 
-#zone-exercice {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 90%;
-  margin: 0;
-  padding: 0;
-}
-
 #potager {
   position: absolute;
   background-image: url(img/potager.svg);
@@ -55,7 +51,6 @@ p {
   margin: 0;
   padding: 0;
   background-repeat: no-repeat;
-  z-index: 10;
   top: 80%;
   left: 10%;
   width: 75%;
@@ -67,9 +62,8 @@ p {
   background-image: url(img/eolienne.svg);
   background-position: center center;
   background-repeat: no-repeat;
-  z-index: 10;
-  top: 35%;
-  left: 30%;
+  top: 33%;
+  left: 26%;
   width: 20%;
   height: 30%;
 }
@@ -79,7 +73,6 @@ p {
   background-image: url(img/fermier.svg);
   background-position: center center;
   background-repeat: no-repeat;
-  z-index: 10;
   top: 33%;
   left: 50%;
   width: 10%;
@@ -93,9 +86,8 @@ p {
   margin: 0;
   padding: 0;
   background-repeat: no-repeat;
-  z-index: 10;
   top: 35%;
-  left: 73%;
+  left: 70%;
   width: 27%;
   height: 40%;
 }
@@ -105,45 +97,53 @@ p {
   background-image: url(img/tracteur.svg);
   background-position: center center;
   background-repeat: no-repeat;
-  z-index: 10;
   top: 70%;
   height: 30%;
   width: 20%;
   left: 80%;
 }
 
+.devant#drag-zone-container {
+  z-index: 10;
+}
+
+#drag-zone-container {
+    top: 27%;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+}
+#drag-zone,
 #action {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
+    width: 90vh;
+    height: 90vh;
+    margin: auto;
+    padding: 5%;
+    margin-top: -6%;
 }
 
 #reserve {
-  display: flex;
-  flex-direction: column;
-  width: 10%;
-  position: relative;
+  position: absolute;
   top: 5%;
+  width: 10%;
 }
 
-.ligne {
+.masque-ligne, .ligne {
   position: relative;
   display: flex;
-  width: 90%;
   height: 40%;
 }
 
+#masque-ligne1,
 #ligne1 {
-  /* top: 10%; */
   height: 40%;
-  padding-left: 5%;
+  left: 4%;
 }
 
+#masque-ligne2,
 #ligne2 {
-  top: 2%;
-  height: 37%;
+  top: -5%;
+  left: -4%;
 }
 
 .pre {
@@ -155,17 +155,19 @@ p {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  z-index:1;
+}
+
+.pre img {
+    position: absolute;
+    z-index: 20;
 }
 
 #pre1 {
-  /* left: 5%; */
   background-image: url("img/enclos-lapins.svg");
   position: relative;
 }
 
 #pre2 {
-  /* left: 55%; */
   background-image: url("img/enclos-moutons.svg");
   position: relative;
 }
@@ -176,7 +178,6 @@ p {
 }
 
 #pre4 {
-  /* left: 55%; */
   background-image: url("img/enclos-vaches.svg");
   position: relative;
 }
@@ -200,7 +201,6 @@ padding-bottom: 5px;
   margin-right: 5%;
   width: auto;
   height: 75%;
-  z-index: 200;
 }
 
 .modele img.lapin-mini {
@@ -231,23 +231,25 @@ padding-bottom: 5px;
   font-size: 5vh;
 }
 
-.enclos {
-  display: flex;
-  flex-wrap: wrap;
-  width: 75%;
+.masque {
+  height: 70%;
+  position: relative;
+  width: 97%;
   margin-top: -12%;
+  clip-path: polygon(13.09% 8px, 99.66% 5.1%, 89.25% 125.15%, 1.84% 101.16%);
 }
 
-#enclos1, #enclos2 {
-  margin-left: 14%;
-  /* margin-top: -10%; */
-  height: 60%;
-}
-
-#enclos3, #enclos4 {
-  margin-left: 18%;
-  /* margin-top: -5%; */
+.enclos {
+  width: 70%;
   height: 58%;
+  position: absolute;
+  top: 20%;
+  left: 16%
+}
+
+#masque-enclos1, #masque-enclos2 {
+  height: 68%;
+  clip-path: polygon(13.09% 8px, 99.66% 5.1%, 89.25% 125.15%, 1.84% 101.16%);
 }
 
 #reserve img.animal {
@@ -267,7 +269,6 @@ padding-bottom: 5px;
 .enclos img.animal {
   height: 20%;
   width: auto;
-  z-index: 100;
 }
 
 img.animal1 {
@@ -287,6 +288,10 @@ img.animal1 {
   max-width: 31px;
 }
 
+#reserve img {
+    display: block;
+}
+
 #reserve img#poubelle {
   width: 100%;
   height: 100%;
@@ -300,194 +305,20 @@ img.animal1 {
   margin-top: 5%;
 }
 
-@media (min-aspect-ratio: 14/11) {
-  #enclos1, #enclos2 {
-    margin-left: 16%;
-    /* margin-top: -10%; */
-    height: 64%;
-  }
-
-  #enclos3 {
-    margin-left: 18%;
-    /* margin-top: -5%; */
-    height: 68%;
-    width: 68%;
-  }
-  #enclos4 {
-    margin-left: 20%;
-    /* margin-top: -5%; */
-    height: 68%;
-    width: 68%;
-  }
-}
-
-@media (min-aspect-ratio: 16/11) {
-  #enclos1, #enclos2 {
-    margin-top: -10%;
-    height: 62%;
-  }
-  #enclos1 {
-    width: 64%;
-    margin-left: 20%;
-  }
-  #enclos2 {
-    width: 64%;
-    margin-left: 20%;
-  }
-  #enclos3 {
-    margin-left: 20%;
-    width: 64%;
-  }
-  #enclos4 {
-    margin-left: 24%;
-    width: 60%;
-  }
-}
-
-@media (min-aspect-ratio: 18/11) {
-  #enclos1, #enclos2 {
-    margin-top: -4%;
-    height: 62%;
-  }
-  #enclos1 {
-    margin-left: 22%;
-    width: 60%;
-  }
-  #enclos2, #enclos4 {
-    margin-left: 22%;
-  }
-  #enclos2 {
-    width: 60%;
-  }
-  #enclos3 {
-    margin-left: 25%;
-    width: 54%;
-    height: 62%;
-    margin-top: -4%;
-  }
-  /* #modele3, #modele4 {
-    margin-left: 20%;
-  } */
-  #enclos4 {
-    margin-left: 25%;
-    width: 52%;
-    height: 62%;
-    margin-top: -4%;
-  }
-}
-
-@media (min-aspect-ratio: 20/11) {
-  #modele3, #modele4 {
-    margin-left: 24%;
-  }
-  #enclos1 {
-    margin-left: 22%;
-    width: 56%;
-  }
-  #enclos2, #enclos3 {
-    margin-left: 25%;
-    width: 52%;
-  }
-  #enclos4 {
-    margin-left: 26%;
-    width: 52%;
-  }
-}
-
-@media (min-aspect-ratio: 22/11) {
-  #enclos1 {
-    margin-left: 25%;
-    width: 52%;
-  }
-  #enclos2, #enclos3 {
-    margin-left: 28%;
-    width: 46%;
-  }
-  #enclos4 {
-    margin-left: 30%;
-    width: 44%;
-  }
-}
-
-@media (min-aspect-ratio: 24/11) {
-  #enclos1 {
-    margin-left: 29%;
-    width: 43%;
-    margin-top: -4%;
-  }
-  #enclos2, #enclos3 {
-    margin-left: 31%;
-    width: 38%;
-  }
-  #enclos2 {
-    margin-top: -4%;
-    height: 56%;
-  }
-  #enclos4 {
-    margin-left: 32%;
-    width: 38%;
-  }
-}
-@media (min-aspect-ratio: 27/11) {
-  #enclos1 {
-    margin-left: 31%;
-    width: 40%;
-  }
-  #enclos2 {
-    height: 60%;
-  }
-}
-@media (min-aspect-ratio: 30/11) {
-  #enclos1 {
-    margin-left: 32%;
-    width: 38%;
-  }
-  #enclos2 {
-    height: 58%;
-    margin-left: 34%;
-    width: 35%;
-  }
-  #enclos3 {
-    margin-left: 33%;
-    width: 35%;
-    height: 66%;
-  }
-  #enclos4 {
-    margin-left: 35%;
-    width: 33%;
-  }
-}
-@media (min-aspect-ratio: 36/11) {
-  #enclos1 {
-    margin-left: 35%;
-    width: 29%;
-  }
-  #enclos2 {
-    margin-left: 35%;
-    width: 29%;
-  }
-  #enclos3 {
-    margin-left: 36%;
-    width: 27%;
-  }
-  #enclos4 {
-    margin-left: 37%;
-    width: 25%;
-  }
-}
-
 @media screen and (orientation: portrait) {
   #zone-exercice {
     flex-direction: column;
   }
   #reserve {
-    flex-direction: row;
-    height: 10%;
-    top: 1%;
+    width: 100%;
   }
+  #reserve img {
+    display: inline-block;
+  }
+  #drag-zone,
   #action {
-    height: 88%;
-    margin-top: 2%;
+    width: 90vw;
+    margin-top: 15%;
   }
   #eolienne {
     top: 42%;
@@ -498,69 +329,8 @@ img.animal1 {
     top: 40%;
     left: 45%;
   }
+  #masque-enclos3, #masque-enclos4,
   #enclos3, #enclos4 {
-    margin-left: 15%;
     height: 64%;
-  }
-}
-
-@media screen and (max-aspect-ratio: 9/11) {
-  #enclos1, #enclos2 {
-    height: 50%;
-  }
-  #enclos3, #enclos4 {
-    height: 58%;
-  }
-  @media screen and (max-aspect-ratio: 8/11) {
-    #eolienne {
-      top: 45%;
-    }
-    #enclos1, #enclos2 {
-      height: 40%;
-    }
-    #enclos3, #enclos4 {
-      height: 50%;
-    }
-  }
-
-@media screen and (max-aspect-ratio: 7/11) {
-  #consignes {
-    display: none;
-  }
-  #commandes {
-    padding-top: 5%;
-  }
-  #reserve {
-    height: 5%;
-  }
-  #enclos1, #enclos2 {
-    margin-top: -20%;
-    height: 36%;
-  }
-  #enclos3, #enclos4 {
-    margin-top: -20%;
-    height: 44%;
-  }
-}
-
-@media screen and (max-aspect-ratio: 6/11) {
-  #enclos1, #enclos2 {
-    margin-top: -18%;
-    height: 30%;
-  }
-  #enclos3, #enclos4 {
-    margin-top: -20%;
-    height: 38%;
-  }
-}
-
-@media screen and (max-aspect-ratio: 5/11) {
-  #enclos1, #enclos2 {
-    margin-top: -25%;
-    height: 25%;
-  }
-  #enclos3, #enclos4 {
-    margin-top: -25%;
-    height: 30%;
   }
 }

@@ -20,6 +20,7 @@ zoomAnimal2.src = "img/mouton-zoom.png";
 var zoomAnimal3 = document.createElement("img");
 zoomAnimal3.src = "img/vache-zoom.png";
 var zoomAnimal4 = document.createElement("img");
+zoomAnimal4.setAttribute('style', 'z-index: 20;');
 zoomAnimal4.src = "img/poule-zoom.png";
 
 var btNiveau1 = document.getElementById("Niveau1");
@@ -61,9 +62,9 @@ function aleaDifferent(min,max,quantite) {
   var tableau = [];
   var nombre;
   for (var i = 0; i < quantite; i++) {
-    do {
+    while (estPresent(nombre, tableau)) {
       nombre = alea(min, max);
-      } while (estPresent(nombre, tableau));
+    }
     tableau[i] = nombre;
   }
   return tableau;
@@ -279,9 +280,13 @@ function allowDrop(ev) {
   ev.preventDefault();
 }
 
+function leave(ev) {
+     event.currentTarget.setAttribute('style', 'position: absolute; z-index: 20;');
+    document.getElementById('drag-zone-container').classList.remove('devant');
+}
+
 function drag(ev) {
   var infosObjet;
-
   // Grossit l'image de l'animal lors du drag
   function afficheImgZoom(animal) {
     switch(animal) {
@@ -307,23 +312,10 @@ function drag(ev) {
         break;
     }
   }
-  //Place les images en arrière plan pour autoriser le glisser-déposer
-  let Eolienne =document.getElementById('eolienne');
-  let Arbre = document.getElementById('arbre');
-  Eolienne.style.zIndex = '-1';
-  Arbre.style.zIndex = '-1';
-
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
   afficheImgZoom(ev.target.alt);
   ev.dataTransfer.setData("text", infosObjet);
-}
-
-function finDrag(ev) {
-  // Remet les images au premier plan
-  let Eolienne = document.getElementById('eolienne');
-  let Arbre = document.getElementById('arbre');
-  Eolienne.style.zIndex = '10';
-  Arbre.style.zIndex = '10';
+  document.getElementById('drag-zone-container').classList.add('devant');
 }
 
 // Elimine les animaux des enclos quand on les fait glisser dans la zone de suppression
@@ -348,25 +340,25 @@ function drop(ev) {
   var IdAnimal = getIdAnimal(ev.dataTransfer.getData("text"));
   var IdDepart = getIdAccueil(ev.dataTransfer.getData("text"));
   var NoEnclos = getIndiceEnclos(ev.target.id);
-  if ((IdDepart === "reserve") && ((ev.target.id.substring(0,6) === "enclos") || (ev.target.parentNode.id.substring(0,6) === "enclos"))) {
+  if ((IdDepart === "reserve") && ((ev.target.id.startsWith("masque-enclos")) || (ev.target.parentNode.id.startsWith("masque-enclos")))) {
     var nodeCopy = document.getElementById(IdAnimal).cloneNode(true);
     nodeCopy.id = Animal + "_" + CtAnimaux[NoAnimal];
-    if (ev.target.id.substring(0,6) === "enclos") {
-      ev.target.appendChild(nodeCopy);
+    if (ev.target.id.startsWith("masque-enclos")) {
+        document.getElementById(ev.target.id.replace('masque-', '')).appendChild(nodeCopy);
       }
       else {
-        ev.target.parentNode.appendChild(nodeCopy);
+        document.getElementById(ev.target.parentNode.id.replace('masque-', '')).appendChild(nodeCopy);
         NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
     }
     CtAnimaux[NoAnimal] += 1;
     proposition[NoAnimal][NoEnclos] += 1;
     }
-    else if ((IdDepart.substring(0,6) === "enclos")  && ((ev.target.id.substring(0,6) === "enclos") || (ev.target.parentNode.id.substring(0,6) === "enclos"))) {
-      if (ev.target.id.substring(0,6) === "enclos") {
-        ev.target.appendChild(document.getElementById(IdAnimal));
+    else if ((IdDepart.startsWith("masque-enclos"))  && ((ev.target.id.startsWith("masque-enclos")) || (ev.target.parentNode.id.startsWith("masque-enclos")))) {
+      if (ev.target.id.startsWith("masque-enclos")) {
+        document.getElementById(ev.target.id.replace('masque-', '')).appendChild(document.getElementById(IdAnimal));
         }
         else {
-          ev.target.parentNode.appendChild(document.getElementById(IdAnimal));
+          document.getElementById(ev.target.parentNode.id.replace('masque-', '')).appendChild(document.getElementById(IdAnimal));
           NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
       }
       proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;

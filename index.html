@@ -27,45 +27,57 @@
   <!-- zone d'affichage de l'image de fond et d'exécution de l'exercice -->
   <div id="zone-exercice">
     <!-- Zone d'affichage de la réserve des animaux à déplacer -->
-    <div id="reserve" class="reserve">
-        <img src="img/enclos.png" id="poubelle" ondrop="detruit(event)" ondragover="allowDrop(event)">
-        <img src="img/lapin.png" id="animal1" class="animal1 animal" alt="animal1" draggable="true" ondragstart="drag(event)" onmouseout="finDrag(event)">
-        <img src="img/mouton.png" id="animal2" class="animal2 animal" alt="animal2" draggable="true" ondragstart="drag(event)" onmouseout="finDrag(event)">
-        <img src="img/vache.png" id="animal3" class="animal3 animal" alt="animal3" draggable="true" ondragstart="drag(event)" onmouseout="finDrag(event)">
-        <img src="img/poule.png" id="animal4" class="animal4 animal" alt="animal4" draggable="true" ondragstart="drag(event)" onmouseout="finDrag(event)">
-      </div>
+    <div id="potager"></div>
+    <div id="drag-zone-container">
+        <div id="drag-zone">
+            <div id="masque-ligne1" class="ligne">
+                <div id="masque-enclos1" class="masque" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+                <div id="masque-enclos2" class="masque" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+            </div>
+            <div id="masque-ligne2" class="ligne">
+                <div id="masque-enclos3" class="masque" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+                <div id="masque-enclos4" class="masque" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+            </div>
+        </div>
+    </div>
     <div id="action" class="action">
       <div id="ligne1" class="ligne">
         <div id="pre1" class="pre">
           <div id="modele1" class="modele"></div>
           <div id="erreur1" class="erreur"></div>
-          <div id="enclos1" alt="enclos" class="enclos parc" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          <div id="enclos1" alt="enclos" class="enclos parc"></div>
         </div>
         <div id="pre2" class="pre">
           <div id="modele2" class="modele"></div>
           <div id="erreur2" class="erreur"></div>
-          <div id="enclos2" alt="enclos" class="enclos parc" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          <div id="enclos2" alt="enclos" class="enclos parc"></div>
         </div>
       </div>
+      <div id="fermier"></div>
+      <div id="eolienne"></div>
       <div id="ligne2" class="ligne">
         <div id="pre3" class="pre">
           <div id="modele3" class="modele"></div>
           <div id="erreur3" class="erreur"></div>
-        <div id="enclos3" alt="enclos" class="enclos parc" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+          <div id="enclos3" alt="enclos" class="enclos parc"></div>
         </div>
         <div id="pre4" class="pre">
           <div id="modele4" class="modele"></div>
-        <div id="erreur4" class="erreur"></div>
-        <div id="enclos4" alt="enclos" class="enclos parc" ondrop="drop(event)" ondragover="allowDrop(event)"> </div>
+          <div id="erreur4" class="erreur"></div>
+          <div id="enclos4" alt="enclos" class="enclos parc"></div>
         </div>
       </div>
+      <div id="arbre"></div>
+      <div id="tracteur"></div>
+    </div>
+    <div id="reserve" class="reserve">
+        <img src="img/enclos.png" id="poubelle" ondrop="detruit(event)" ondragover="allowDrop(event)">
+        <img src="img/lapin.png" id="animal1" class="animal1 animal" alt="animal1" draggable="true" ondragstart="drag(event)" ondragend="leave(event)">
+        <img src="img/mouton.png" id="animal2" class="animal2 animal" alt="animal2" draggable="true" ondragstart="drag(event)" ondragend="leave(event)">
+        <img src="img/vache.png" id="animal3" class="animal3 animal" alt="animal3" draggable="true" ondragstart="drag(event)" ondragend="leave(event)">
+        <img src="img/poule.png" id="animal4" class="animal4 animal" alt="animal4" draggable="true" ondragstart="drag(event)" ondragend="leave(event)">
     </div>
   </div>
-  <div id="potager"></div>
-  <div id="fermier"></div>
-  <div id="eolienne"></div>
-  <div id="arbre"></div>
-  <div id="tracteur"></div>
   <script src="dialogbox.js" type="text/javascript"></script>
   <script src="alacampagne.js" type="text/javascript"></script>
 </body>
