@@ -13,10 +13,6 @@ body {
   overflow: hidden;
 }
 
-#reserve {
-    z-index: 20;
-}
-
 p {
   margin: 5px 10px 5px 10px;
   color: yellow;
@@ -24,8 +20,6 @@ p {
 }
 
 #zone-commande {
-  display: flex;
-  flex-direction: column;
   height: 10%;
 }
 
@@ -44,74 +38,56 @@ p {
   font-size: 1.4vh;
 }
 
-#potager {
-  position: absolute;
-  background-image: url(img/potager.svg);
+.decor {
+  position: relative;
   background-position: center center;
-  margin: 0;
-  padding: 0;
   background-repeat: no-repeat;
-  top: 80%;
+}
+
+#potager {
+  background-image: url(img/potager.svg);
+  top: -60%;
   left: 10%;
   width: 75%;
   height: 20%;
 }
 
 #eolienne {
-  position: absolute;
   background-image: url(img/eolienne.svg);
-  background-position: center center;
-  background-repeat: no-repeat;
-  top: 33%;
-  left: 26%;
+  top: -71%;
+  left: 23%;
   width: 20%;
   height: 30%;
 }
 
 #fermier {
-  position: absolute;
   background-image: url(img/fermier.svg);
-  background-position: center center;
-  background-repeat: no-repeat;
-  top: 33%;
+  top: -55%;
   left: 50%;
   width: 10%;
   height: 20%;
 }
 
 #arbre {
-  position: absolute;
   background-image: url(img/arbre.svg);
-  background-position: center center;
-  margin: 0;
-  padding: 0;
-  background-repeat: no-repeat;
-  top: 35%;
-  left: 70%;
-  width: 27%;
+  top: -117%;
+  left: 25%;
+  width: 132%;
   height: 40%;
 }
 
 #tracteur {
-  position: absolute;
   background-image: url(img/tracteur.svg);
-  background-position: center center;
-  background-repeat: no-repeat;
-  top: 70%;
+  top: -129%;
   height: 30%;
   width: 20%;
-  left: 80%;
-}
-
-.devant#drag-zone-container {
-  z-index: 10;
+  left: 82%;
 }
 
 #drag-zone-container {
     top: 27%;
     position: absolute;
     width: 100%;
-    z-index: -1;
 }
 #drag-zone,
 #action {
@@ -123,6 +99,7 @@ p {
 }
 
 #reserve {
+  padding: 3% 0 0 3%;
   position: absolute;
   top: 5%;
   width: 10%;
@@ -156,30 +133,20 @@ p {
   background-position: center;
   background-size: contain;
 }
-
-.pre img {
-    position: absolute;
-    z-index: 20;
+.pre {
+    position: relative;
 }
-
 #pre1 {
   background-image: url("img/enclos-lapins.svg");
-  position: relative;
 }
-
 #pre2 {
   background-image: url("img/enclos-moutons.svg");
-  position: relative;
 }
-
 #pre3 {
   background-image: url("img/enclos-poules.svg");
-  position: relative;
 }
-
 #pre4 {
   background-image: url("img/enclos-vaches.svg");
-  position: relative;
 }
 
 .modele {
@@ -232,10 +199,11 @@ padding-bottom: 5px;
 }
 
 .masque {
-  height: 70%;
   position: relative;
-  width: 97%;
-  margin-top: -12%;
+  height: 62%;
+  width: 38%;
+  padding: 1% 7% 1% 8%;
+  margin-top: -13%;
   clip-path: polygon(13.09% 8px, 99.66% 5.1%, 89.25% 125.15%, 1.84% 101.16%);
 }
 
@@ -306,8 +274,22 @@ img.animal1 {
 }
 
 @media screen and (orientation: portrait) {
-  #zone-exercice {
-    flex-direction: column;
+  #drag-zone-container,
+  #action {
+    width: 90vw;
+    height: 90vw;
+    margin-top: 15%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #drag-zone {
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    margin-top: 19%;
+    margin-left: -1%;
   }
   #reserve {
     width: 100%;
@@ -315,19 +297,10 @@ img.animal1 {
   #reserve img {
     display: inline-block;
   }
-  #drag-zone,
-  #action {
-    width: 90vw;
-    margin-top: 15%;
-  }
-  #eolienne {
-    top: 42%;
-    left: 25%;
-  }
-
-  #fermier {
-    top: 40%;
-    left: 45%;
+  #reserve img.animal {
+    margin-left: 5%;
+    margin-top: 0;
+    padding-bottom: 5%;
   }
   #masque-enclos3, #masque-enclos4,
   #enclos3, #enclos4 {

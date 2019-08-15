@@ -241,6 +241,9 @@ function getIdAccueil(objet) {
   var IdAccueil = "";
   var tableau = objet.split("-");
   IdAccueil = tableau[2];
+  if (tableau[3]) {
+      IdAccueil += '-' + tableau[3];
+  }
   return IdAccueil;
 }
 
@@ -280,11 +283,6 @@ function allowDrop(ev) {
   ev.preventDefault();
 }
 
-function leave(ev) {
-     event.currentTarget.setAttribute('style', 'position: absolute; z-index: 20;');
-    document.getElementById('drag-zone-container').classList.remove('devant');
-}
-
 function drag(ev) {
   var infosObjet;
   // Grossit l'image de l'animal lors du drag
@@ -315,7 +313,6 @@ function drag(ev) {
   infosObjet = ev.target.alt + "-" + ev.target.id + "-" + ev.target.parentNode.id;
   afficheImgZoom(ev.target.alt);
   ev.dataTransfer.setData("text", infosObjet);
-  document.getElementById('drag-zone-container').classList.add('devant');
 }
 
 // Elimine les animaux des enclos quand on les fait glisser dans la zone de suppression
@@ -344,10 +341,10 @@ function drop(ev) {
     var nodeCopy = document.getElementById(IdAnimal).cloneNode(true);
     nodeCopy.id = Animal + "_" + CtAnimaux[NoAnimal];
     if (ev.target.id.startsWith("masque-enclos")) {
-        document.getElementById(ev.target.id.replace('masque-', '')).appendChild(nodeCopy);
+        document.getElementById(ev.target.id).appendChild(nodeCopy);
       }
       else {
-        document.getElementById(ev.target.parentNode.id.replace('masque-', '')).appendChild(nodeCopy);
+        document.getElementById(ev.target.parentNode.id).appendChild(nodeCopy);
         NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
     }
     CtAnimaux[NoAnimal] += 1;
@@ -355,10 +352,10 @@ function drop(ev) {
     }
     else if ((IdDepart.startsWith("masque-enclos"))  && ((ev.target.id.startsWith("masque-enclos")) || (ev.target.parentNode.id.startsWith("masque-enclos")))) {
       if (ev.target.id.startsWith("masque-enclos")) {
-        document.getElementById(ev.target.id.replace('masque-', '')).appendChild(document.getElementById(IdAnimal));
+        document.getElementById(ev.target.id).appendChild(document.getElementById(IdAnimal));
         }
         else {
-          document.getElementById(ev.target.parentNode.id.replace('masque-', '')).appendChild(document.getElementById(IdAnimal));
+          document.getElementById(ev.target.parentNode.id).appendChild(document.getElementById(IdAnimal));
           NoEnclos = getIndiceEnclos(ev.target.parentNode.id);
       }
       proposition[NoAnimal][getIndiceEnclos(IdDepart)] -= 1;
