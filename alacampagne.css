@@ -46,14 +46,15 @@ p {
 
 #potager {
   background-image: url(img/potager.svg);
-  top: -60%;
-  width: 75%;
+  top: -44%;
+  width: 88%;
   height: 20%;
+  left: -3%;
 }
 
 #eolienne {
   background-image: url(img/eolienne.svg);
-  top: -71%;
+  top: -50%;
   left: 23%;
   width: 20%;
   height: 30%;
@@ -61,15 +62,16 @@ p {
 
 #fermier {
   background-image: url(img/fermier.svg);
-  top: -55%;
-  left: 50%;
-  width: 10%;
-  height: 20%;
+  top: -45%;
+  left: 7%;
+  width: 20%;
+  height: 70%;
+  position: absolute;
 }
 
 #arbre {
   background-image: url(img/arbre.svg);
-  top: -117%;
+  top: -100%;
   left: 25%;
   width: 132%;
   height: 40%;
@@ -77,10 +79,10 @@ p {
 
 #tracteur {
   background-image: url(img/tracteur.svg);
-  top: -129%;
+  top: -114%;
   height: 30%;
-  width: 20%;
-  left: 71%;
+  width: 23%;
+  left: 82%;
 }
 
 #drag-zone-container {
@@ -146,15 +148,14 @@ p {
 
 .modele {
   font-family: "MS Sans Serif", sans;
-  float: left;
   background-size: 100% 100%;
   width: 25%;
   height: 15%;
   font-size: 3vmin;
-  margin-left: 15%;
-  padding-top: 5px;
-
-padding-bottom: 5px;
+  margin-left: 22%;
+  padding: 5px;
+  position: absolute;
+  top: -10%;
 }
 
 .modele img {
@@ -186,11 +187,13 @@ padding-bottom: 5px;
 }
 
 .erreur {
-  position: relative;
+  position: absolute;
   display: block;
   color: red;
   font-weight: bold;
   font-size: 5vh;
+  margin-left: 13%;
+  margin-top: -8%;
 }
 
 .masque {

@@ -20,7 +20,6 @@ zoomAnimal2.src = "img/mouton-zoom.png";
 var zoomAnimal3 = document.createElement("img");
 zoomAnimal3.src = "img/vache-zoom.png";
 var zoomAnimal4 = document.createElement("img");
-zoomAnimal4.setAttribute('style', 'z-index: 20;');
 zoomAnimal4.src = "img/poule-zoom.png";
 
 var btNiveau1 = document.getElementById("Niveau1");
@@ -62,9 +61,9 @@ function aleaDifferent(min,max,quantite) {
   var tableau = [];
   var nombre;
   for (var i = 0; i < quantite; i++) {
-    while (estPresent(nombre, tableau)) {
+    do {
       nombre = alea(min, max);
-    }
+    } while (estPresent(nombre, tableau));
     tableau[i] = nombre;
   }
   return tableau;
