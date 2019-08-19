@@ -131,15 +131,17 @@ p {
   background-repeat: no-repeat;
 }
 
+.pre.mouton {
+  margin-top: -2%;
+}
+
 #pre1 {
-  margin-top: 1%;
   background-image: url("img/enclos-lapins.svg");
 }
 #pre2 {
   background-image: url("img/enclos-moutons.svg");
 }
 #pre3 {
-  margin-top: 1%;
   background-image: url("img/enclos-poules.svg");
 }
 #pre4 {
@@ -200,7 +202,7 @@ p {
   position: relative;
   height: 62%;
   width: 38%;
-  padding: 1% 6% 3% 9%;
+  padding: 2% 6% 3% 9%;
   margin-top: -15%;
   clip-path: polygon(13.09% 8px, 99.66% 5.1%, 89.25% 125.15%, 1.84% 101.16%);
 }
@@ -214,7 +216,7 @@ p {
 }
 
 #masque-enclos1, #masque-enclos2 {
-  padding-top: 4%;
+  padding-top: 2%;
   height: 55%;
   clip-path: polygon(13.09% 8px, 99.66% 5.1%, 89.25% 125.15%, 1.84% 101.16%);
 }
@@ -265,7 +267,7 @@ img.animal1 {
   #action {
     width: 90vw;
     height: 90vw;
-    margin-top: 15%;
+    margin-top: 18%;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -298,10 +300,14 @@ img.animal1 {
   #enclos3, #enclos4 {
     height: 64%;
   }
+  .erreur {
+    font-size: 5vw;
+  }
 }
 
 @media screen and (min-aspect-ratio: 7/6) {
   #drag-zone, #action {
+    margin-top: 5vh;
     padding: 0;
     width: 100vh;
     height: 100vh;

@@ -251,7 +251,7 @@ function getIndiceAnimal(animal) {
 }
 
 function getIndiceEnclos(enclos) {
-  return parseInt(enclos.charAt(6) - 1);
+  return parseInt(enclos.charAt(13) - 1);
 }
 
 function getImgAnimalparEnclos() {
@@ -275,7 +275,6 @@ function getImgAnimalparEnclos() {
         break;
    }
   }
-
 }
 
 function allowDrop(ev) {
@@ -369,6 +368,10 @@ function afficheExercice() {
   Modele2.style.backgroundImage = "url('img/bulle.png')";
   Modele3.style.backgroundImage = "url('img/bulle.png')";
   Modele4.style.backgroundImage = "url('img/bulle.png')";
+  Modele1.parentNode.classList.add(classAnimalparEnclos[0].replace('-mini', ''));
+  Modele2.parentNode.classList.add(classAnimalparEnclos[1].replace('-mini', ''));
+  Modele3.parentNode.classList.add(classAnimalparEnclos[2].replace('-mini', ''));
+  Modele4.parentNode.classList.add(classAnimalparEnclos[3].replace('-mini', ''));
   Modele1.innerHTML = '<img src="' + imgAnimalparEnclos[0] + '" class="' + classAnimalparEnclos[0] + '"> ' + solution[AnimalparEnclos[0]][0];
   Modele2.innerHTML = '<img src="' + imgAnimalparEnclos[1] + '" class="' + classAnimalparEnclos[1] + '"> ' + solution[AnimalparEnclos[1]][1];
   Modele3.innerHTML = '<img src="' + imgAnimalparEnclos[2] + '" class="' + classAnimalparEnclos[2] + '"> ' + solution[AnimalparEnclos[2]][2];
