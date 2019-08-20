@@ -222,7 +222,7 @@ p {
 }
 
 #reserve img.animal {
-  width: 5vh;
+  height: 5vh;
   margin-left: 10%;
   margin-top: 10%;
 
@@ -303,6 +303,15 @@ img.animal1 {
   .erreur {
     font-size: 5vw;
   }
+}
+
+@media screen and (orientation: portrait)  and (max-width: 640px) {
+    #zone-commande {
+        height: 14%;
+    }
+    #reserve {
+        padding-top: 15%;
+    }
 }
 
 @media screen and (min-aspect-ratio: 7/6) {
