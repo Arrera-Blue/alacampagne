@@ -190,7 +190,7 @@ function verification() {
 
 // Elimine les animaux des enclos
 function effaceAnimaux() {
-  var tab = document.getElementsByClassName("parc");
+  var tab = document.getElementsByClassName("masque");
   for (var i = 0; i < tab.length; i++) {
     while (tab[i].firstChild) {
       tab[i].removeChild(tab[i].firstChild);
