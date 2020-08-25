@@ -1,0 +1,11 @@
+alacampagne (1.1.1) unstable; urgency=low
+
+  * Mise aux normes Debian 
+
+ -- Philippe Dpt35 <philippe.dpt35@yahoo.fr>  Tue, 25 Aug 2020 14:44:12 +0200
+
+alacampagne (1.1.0) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Philippe Dpt35 <philippe.dpt35@yahoo.fr>  Mon, 24 Aug 2020 16:31:17 +0200
