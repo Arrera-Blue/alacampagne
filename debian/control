@@ -7,7 +7,7 @@ Standards-Version: 4.1.3
 Homepage: https://framagit.org/philippe-dpt35/alacampagne
 
 Package: alacampagne
-Version: 1.1.1
+Version: 1.1.0
 Architecture: all
 Priority: optional
 Depends: firefox | firefox-esr
