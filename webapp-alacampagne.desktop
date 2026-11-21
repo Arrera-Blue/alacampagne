@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Name=À la campagne
+Comment=Réaliser des collections d'animaux selon une quantité donnée
+Exec=a-la-campagne file:///usr/share/alacampagne/index.html
+Terminal=false
+X-MultipleArgs=false
+Type=Application
+Icon=alacampagne
+Categories=GTK;Education;Math;
+MimeType=text/html;text/xml;application/xhtml_xml;
+StartupWMClass=WebApp-alacampagne
+StartupNotify=true
+X-WebApp-Browser=Firefox
+X-WebApp-URL=file:///usr/share/alacampagne/index.html
+X-WebApp-Isolated=true
