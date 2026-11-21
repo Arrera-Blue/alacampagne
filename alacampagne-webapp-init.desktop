@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=À la campagne WebApp Init
+Exec=alacampagne-webapp-init
+Terminal=false
+NoDisplay=true
