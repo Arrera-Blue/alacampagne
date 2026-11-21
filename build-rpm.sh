@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="1.1.0"
 PKG_NAME="alacampagne"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VERSION=$(grep -E "^Version:" "${SCRIPT_DIR}/${PKG_NAME}.spec" | awk '{print $2}')
 
 # Répertoire de build (dans le workspace par défaut pour rester autonome et propre)
 RPMBUILD_DIR="${SCRIPT_DIR}/rpmbuild"

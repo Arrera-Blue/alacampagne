@@ -1,11 +1,12 @@
 Name:           alacampagne
-Version:        1.1.0
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Constituer des collections d'animaux selon une quantité donnée
 Summary(fr):    Constituer des collections d'animaux selon une quantité donnée
 
 License:        GPL-3.0-or-later
-URL:            https://framagit.org/philippe-dpt35/alacampagne
+# Upstream: https://framagit.org/philippe-dpt35/alacampagne
+URL:            https://github.com/Arrera-Blue/alacampagne
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch
@@ -79,5 +80,5 @@ desktop-file-validate %{buildroot}%{_sysconfdir}/xdg/autostart/alacampagne-webap
 %{_datadir}/icons/hicolor/64x64/apps/%{name}.png
 
 %changelog
-* Sat Nov 21 2026 Baptiste <votre-email@exemple.com> - 1.1.0-1
+* Sat Nov 21 2026 Baptiste <baptiste.pauchet@arrera-software.fr> - 1.0.0-1
 - Intégration dock avec remotingname Wayland et thème d'icônes hicolor
