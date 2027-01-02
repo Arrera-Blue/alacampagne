@@ -1,6 +1,6 @@
 Name:           alacampagne
-Version:        1.0.0
-Release:        1%{?dist}
+Version:        1.1.0
+Release:        2%{?dist}
 Summary:        Constituer des collections d'animaux selon une quantité donnée
 Summary(fr):    Constituer des collections d'animaux selon une quantité donnée
 
@@ -80,5 +80,9 @@ desktop-file-validate %{buildroot}%{_sysconfdir}/xdg/autostart/alacampagne-webap
 %{_datadir}/icons/hicolor/64x64/apps/%{name}.png
 
 %changelog
+* Sat Jan 02 2027 Baptiste <baptiste.pauchet@arrera-software.fr> - 1.1.0-2
+- Version alignée sur celle publiée dans COPR (1.1.0-1), pour que dnf voie ce paquet
+  comme plus récent lors du passage au dépôt repos.arrera-software.fr
+
 * Sat Nov 21 2026 Baptiste <baptiste.pauchet@arrera-software.fr> - 1.0.0-1
 - Intégration dock avec remotingname Wayland et thème d'icônes hicolor
